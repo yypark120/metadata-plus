@@ -98,15 +98,83 @@ HOW TO EDIT
 
 # Making skills
 
-> WRITE: The skills you built in the course, one short paragraph each, with a photo or homework reflection for each. Week 14 list: paper prototyping, thermoplastics, microcontrollers + sensors, soldering, 3D printing (certification), EJ research. Name which 5 lab assignments you did (Breaker Space, Light, Sound, Motion, Display, Robot). 300+ words.
+> WRITE: A short intro: the course built skills one lab at a time, and each one fed into metadata+. 300+ words across this whole section. You can draw on your lab write-ups (week 14 says so).
+
+<!-- Your submissions on Canvas (SI 436 001 FA 2026). Lab 7: Robot was the one you skipped (5 of 7). -->
+
+## Maker Lab certification
+
+> WRITE: The certification modules (policies, basic tools and safety, sewing and embroidery, soldering) plus the 3D printer modules you needed for the case. What it unlocked: 24/7 access, and the X1 Carbon.
+
+## Paper prototyping (Lab 1)
+
+> WRITE: "Just Plant", the plant-care app you prototyped on paper. One or two sentences on a design decision you made, and how low-fidelity prototyping showed up later (sketching the metadata+ screens and case before building).
+
+![The full Just Plant paper prototype: Today, All Plants, Trips, Profile and Plant Info screens](assets/photos/lab1_overview.jpg "The full set of screens laid out.")
+
+::: grid4
+![Today screen with paper DONE tabs](assets/photos/lab1_today.jpg "Today: tasks with status colors and paper DONE tabs.")
+![All Plants and Plant Info screens](assets/photos/lab1_all_plants.jpg "All Plants and Plant Info.")
+![Trips screen with away mode](assets/photos/lab1_trips.jpg "Trips, with away mode.")
+![Profile screen](assets/photos/lab1_profile.jpg "Profile.")
+:::
+
+## Breaker Space (Lab 2)
+
+> WRITE: What you took apart (an iClicker remote), the components you identified and what each does. How knowing what's on a board helped later (reading the CYD board, its connectors and its sensor port).
+
+::: grid3 crop
+![The iClicker's board with the integrated circuit circled](assets/photos/lab2_ic.jpg "Integrated circuit, the microcontroller (U6).")
+![Surface-mount resistor circled](assets/photos/lab2_resistor.jpg "Surface-mount resistor (R59).")
+![Surface-mount capacitor circled](assets/photos/lab2_capacitor.jpg "Surface-mount capacitor (C11/C16).")
+![Transistor circled](assets/photos/lab2_transistor.jpg "Transistor (Q1).")
+![LED circled on the button board](assets/photos/lab2_led.jpg "LED (D6).")
+![Push-button switch circled](assets/photos/lab2_switch.jpg "Tactile push-button switch (S1).")
+:::
+
+## Microcontrollers: light, sound, motion and display (Labs 3–6)
+
+> WRITE: The SparkFun Inventor's Kit circuits, and what each set taught you. Your Lab 3 reflection said the hardest project was also the most rewarding, and your Lab 4 note was about pitch frequency and constants. Connect it to metadata+: the LCD and temperature-sensor circuits (4A, 4B) are the direct ancestors of the touchscreen and the DHT22.
+
+### Light (Lab 3)
+
+::: grid4
+![Circuit 1A: blinking LED](assets/video/lab3_1a_blink.mp4 "1A: Blink an LED.")
+![Circuit 1B: potentiometer controlling the LED](assets/video/lab3_1b_potentiometer.mp4 "1B: Potentiometer.")
+![Circuit 1C: photoresistor night-light](assets/video/lab3_1c_photoresistor.mp4 "1C: Photoresistor.")
+![Circuit 1D: RGB night-light](assets/video/lab3_1d_rgb_nightlight.mp4 "1D: RGB night-light.")
+:::
+
+### Sound (Lab 4)
+
+<!-- Lab 4 videos are only in your Google Drive folder (linked on Canvas). Save stills or clips as
+     assets/video/lab4_2a_buzzer.mp4 etc., or a photo as assets/photos/lab4_sound.jpg -->
+![Lab 4: buzzer circuit](assets/photos/lab4_sound.jpg "Sound (Circuits 2A–2C). Videos are in your Drive folder.")
+
+### Motion (Lab 5)
+
+::: grid4
+![Circuit 3A: servo motor turned by a potentiometer](assets/video/lab5_3a_servo.mp4 "3A: Servo motor.")
+![Circuit 3B: ultrasonic distance sensor lighting an LED](assets/video/lab5_3b_distance.mp4 "3B: Distance sensor.")
+![Circuit 3C: motion alarm with LED and buzzer](assets/video/lab5_3c_motion_alarm.mp4 "3C: Motion alarm.")
+:::
+
+### Display (Lab 6)
+
+::: grid4
+![Circuit 4A: LCD showing Hello, world!](assets/video/lab6_4a_lcd_hello.mp4 "4A: LCD “Hello, world!”")
+![Circuit 4B: LCD showing temperature in Celsius and Fahrenheit](assets/video/lab6_4b_temperature.mp4 "4B: Temperature sensor, the first °F reading of the semester.")
+![Circuit 4C: Who Am I? game on the LCD](assets/video/lab6_4c_who_am_i.mp4 "4C: “Who Am I?” game.")
+:::
+
+## Skills from the final project
+
+> WRITE: What you learned building metadata+ that the labs didn't cover: CAD as code (OpenSCAD), 3D printing and tolerances (PLA Tough+), Bluetooth, web APIs, debugging memory. And environmental justice research: the ethics of who gets measured, and what a single airport station leaves out.
 
 ::: grid3
-![Paper prototype](assets/photos/skill_paper_prototype.jpg "Paper prototyping")
-![Thermoplastics](assets/photos/skill_thermoplastics.jpg "Thermoplastics")
-![Microcontrollers and sensors](assets/photos/skill_microcontrollers.jpg "Microcontrollers and sensors")
-![Soldering](assets/photos/skill_soldering.jpg "Soldering")
-![3D printing](assets/photos/skill_3d_printing.jpg "3D printing")
-![Display lab](assets/photos/skill_display.jpg "Display")
+![3D printer mid-print](assets/photos/skill_3d_printing.jpg "Printing the case on the X1 Carbon.")
+![Calipers measuring the board](assets/photos/skill_measuring.jpg "Measuring the board for the CAD model.")
+![Parameter code beside the model](assets/renders/06_code_to_model.png "CAD written as code.")
 :::
 
 ## Computational thinking

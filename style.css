@@ -92,6 +92,10 @@ figcaption { color: var(--text-3); font-size: 0.875rem; line-height: 1.5; margin
 .figs.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
 .figs.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
 .figs.wide figure img { width: 100%; }
+.figs.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px; }
+.clip video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r); background: var(--bg-2); }
+.figs.grid3 figure img, .figs.grid figure img { width: 100%; }
+.figs.crop figure img { aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* placeholders (only visible while building the page) */
 .todo-photo .ph {

@@ -46,6 +46,13 @@ missing = []
 def figure(alt, src, cap):
     alt_e = html.escape(alt)
     cap_html = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
+    if src.endswith(".mp4") and os.path.exists(os.path.join(ROOT, src)):
+        # poster = assets/photos/<same name>.jpg if it exists
+        stem = os.path.splitext(os.path.basename(src))[0]
+        poster = f"assets/photos/{stem}.jpg"
+        p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
+        return (f'<figure class="clip"><video src="{html.escape(src)}"{p_attr} controls muted loop playsinline '
+                f'preload="none" aria-label="{alt_e}"></video>{cap_html}</figure>')
     if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
         return f'<figure><img src="{html.escape(src)}" alt="{alt_e}" loading="lazy" decoding="async">{cap_html}</figure>'
     missing.append(src)
