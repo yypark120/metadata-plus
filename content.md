@@ -75,7 +75,7 @@ HOW TO EDIT
 ![Draft case with blocked vents](assets/photos/draft_case.jpg "Draft case: the vent slots printed shut.")
 ![Earlier case render with the sensor on its edge](assets/renders/v2_case_render.png "v2: the sensor stood on its edge in a narrow pod.")
 ![Cross-section of the v3 sensor pod](assets/renders/04_section_sensor_pod.png "v3: the pod widened so the sensor lies flat, held off the warm case wall.")
-![Six grille caps with different crush-rib sizes](assets/renders/05_cap_fit_variants.png "Six cap variants printed at once to tune the press fit.")
+![Six grille caps with different crush-rib sizes](assets/renders/05_cap_fit_variants.png "Six cap variants printed at once to tune the press fit. Cap 1 (0.25 mm ribs) fit.")
 ![The final printed case](assets/photos/final_print.jpg "Final print in PLA Tough+.")
 :::
 
