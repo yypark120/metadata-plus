@@ -201,6 +201,43 @@ While I was completing Lab 4, I learned about how pitch frequency is determined 
 
 # Sources & AI use
 
-> WRITE: Your citations (readings, discussion posts, the NWS API, the Sony protocol sources: github.com/gkoh/furble and github.com/coral/freemote).
+## Sources
 
-> WRITE: AI disclosure: what AI helped with (firmware code, CAD, the website layout) and what was yours (the idea, design decisions, testing, all of the writing).
+### Course work
+
+- My discussion post, “Environmental Justice: Light” (SI 436, Oct 7, 2026), on greenhouse light pollution in Leamington, Ontario. Sources: CBC News Windsor, [light pollution heading to court](https://www.cbc.ca/news/canada/windsor/light-pollution-heading-to-court-1.6295365) and [Leamington and Kingsville greenhouse lighting bylaws](https://www.cbc.ca/news/canada/windsor/leamington-greenhouse-lights-kingsville-bylaws-grow-space-9.7212976).
+- My discussion post, “Environmental Justice: Sound” (SI 436, Oct 14, 2026), on the LaGuardia “Tennis Climb” flight route over Northeast Queens. Source: [City & State New York, September 2020](https://www.cityandstateny.com/policy/2020/09/the-us-opens-legacy-in-northeast-queens-airplane-noise/175631/).
+- My Final Project Working Session posts #2 (issue, solution, sketch and materials) and #3 (timeline), SI 436, November 2026.
+- SparkFun Inventor's Kit circuits 1A–4C, Labs 3–6, SI 436.
+
+> WRITE: Add any readings you cite in “The problem” (urban heat, tree cover, who is exposed).
+
+### Data
+
+- National Weather Service API, [api.weather.gov](https://www.weather.gov/documentation/services-web-api): latest observations from Ann Arbor Municipal Airport (station KARB), the official reading the device compares against.
+- My own field readings, saved by the device as CSV.
+
+### Technical references
+
+- [gkoh/furble](https://github.com/gkoh/furble) and [coral/freemote](https://github.com/coral/freemote): open-source documentation of Sony's Bluetooth remote protocol, used for the camera link.
+- Arduino libraries: [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) (display), [XPT2046_Touchscreen](https://github.com/PaulStoffregen/XPT2046_Touchscreen) (touch), [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) (Bluetooth), [DHT sensor library](https://github.com/adafruit/DHT-sensor-library) (sensor), and the [ESP32 Arduino core](https://github.com/espressif/arduino-esp32) (WiFi, HTTPS, flash storage).
+- Tools: [OpenSCAD](https://openscad.org) (CAD), Bambu Studio and a Bambu Lab X1 Carbon (printing), arduino-cli (uploading firmware).
+- Fonts: GNU FreeFont's FreeMono (etched on the case), [Courier Prime](https://quoteunquoteapps.com/courierprime/) and [Inter](https://rsms.me/inter/) (this site).
+
+## AI use
+
+I used Claude (Anthropic), through Claude Code, as a coding and building assistant throughout this project. Per the course policy, here is what it did and what I did.
+
+What AI helped with:
+
+- **Firmware.** Claude wrote most of the C++ for the device: the touch screens, sensor readings, the weather lookup, saving marks to flash, and the Bluetooth camera link. I flashed every version to the board, tested it, and reported what broke.
+- **Debugging.** Claude helped trace problems from my test results and error output, such as the blank screen (wrong display driver) and the crash after Bluetooth was added (low memory, fixed by switching to NimBLE).
+- **CAD and printing.** Claude wrote the parametric OpenSCAD model from my caliper measurements and set up the print files. I printed every part, checked the fit and decided what to change for the next version.
+- **This website.** Claude built the site's layout and code, processed my photos and lab videos (cropping, compressing, removing location data), and wrote this Sources and AI use section, which is reference material rather than reflection.
+
+What was mine:
+
+- The idea: a photographer's tool that puts local heat data next to every photo, and the environmental justice question behind it.
+- The design decisions, measurements, printing, assembly and field testing.
+- All the photos and lab videos.
+- All of the writing in the problem, building, field test, making skills, limitations and reflection sections. AI did not draft any of it.
