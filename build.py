@@ -89,23 +89,35 @@ def convert(md):
         if cur is not None:
             counts[cur] = counts.get(cur, 0) + len(re.findall(r"[A-Za-z0-9'’]+", t))
 
-    def put(h, media=False):
-        (med if (media or in_figs) else txt).append(h)
+    def put(h, media=False, prose=False):
+        if media or in_figs: med.append(h)
+        else: txt.append(("P" if prose else "") + h)
+
+    def boxed(items):
+        """Runs of your own paragraphs/lists/quotes go in one orange-edged text box."""
+        out_, run = [], []
+        for it in items + [None]:
+            if it is not None and it.startswith("P<"):
+                run.append(it[1:]); continue
+            if run: out_.append('<div class="note">' + "\n".join(run) + "</div>"); run = []
+            if it is not None: out_.append(it)
+        return out_
 
     def flush():
         nonlocal para, lst
         if para:
             t = " ".join(para); words(t)
-            put(f"<p>{inline(t)}</p>"); para = []
+            put(f"<p>{inline(t)}</p>", prose=True); para = []
         if lst:
             tag, items = lst
             for it in items: words(it)
-            put(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>")
+            put(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>", prose=True)
             lst = None
 
     def end_block():
         nonlocal txt, med, head
         flush()
+        txt = boxed(txt)
         if txt and med:
             out.append('<div class="row"><div class="txt">' + (head or "") + "\n".join(txt) +
                        '</div><div class="media">' + "\n".join(med) + "</div></div>")
@@ -149,7 +161,7 @@ def convert(md):
             put(f'<aside class="write"><span>To write</span>{inline(line[8:].strip())}</aside>'); continue
         if line.startswith("> "):
             flush(); t = line[2:]; words(t)
-            put(f"<blockquote>{inline(t)}</blockquote>"); continue
+            put(f"<blockquote>{inline(t)}</blockquote>", prose=True); continue
         if line.lstrip().startswith("<"):
             flush(); put(line); continue
         m = re.match(r"^\s*(-|\d+\.)\s+(.*)$", line)

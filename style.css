@@ -185,3 +185,13 @@ footer p { color: var(--text-3); font-size: 0.875rem; margin: 0; }
   .media .figs.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
   .media .figs.grid4 figcaption, .media .figs.grid figcaption { font-size: 0.8rem; }
 }
+
+/* your written text: same orange edge and tint as the writing slots, but a solid line */
+.note {
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--r); padding: 18px 22px; margin: 0 0 1.2em;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.note > :last-child { margin-bottom: 0; }
+.note p, .note li { color: var(--text); }
+@media (max-width: 560px) { .note { padding: 14px 16px; } }
