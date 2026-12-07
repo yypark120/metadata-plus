@@ -130,9 +130,9 @@ HOW TO EDIT
 
 ## Microcontrollers: light, sound, motion and display (Labs 3–6)
 
-> WRITE: The SparkFun Inventor's Kit circuits, and what each set taught you. Your Lab 3 reflection said the hardest project was also the most rewarding, and your Lab 4 note was about pitch frequency and constants. Connect it to metadata+: the LCD and temperature-sensor circuits (4A, 4B) are the direct ancestors of the touchscreen and the DHT22.
-
 ### Light (Lab 3)
+
+> WRITE: Circuits 1A–1D: LEDs, a potentiometer and a photoresistor. Your Lab 3 reflection said the hardest project was also the most rewarding: which one, and why.
 
 ::: reel
 ![Circuit 1A: blinking LED](assets/video/lab3_1a_blink.mp4 "1A: Blink an LED.")
@@ -153,6 +153,8 @@ While I was completing Lab 4, I learned about how pitch frequency is determined 
 
 ### Motion (Lab 5)
 
+> WRITE: Circuits 3A–3C: a servo, the ultrasonic distance sensor and the motion alarm. What reading a sensor and reacting to it taught you.
+
 ::: reel
 ![Circuit 3A: servo motor turned by a potentiometer](assets/video/lab5_3a_servo.mp4 "3A: Servo motor.")
 ![Circuit 3B: ultrasonic distance sensor lighting an LED](assets/video/lab5_3b_distance.mp4 "3B: Distance sensor.")
@@ -160,6 +162,8 @@ While I was completing Lab 4, I learned about how pitch frequency is determined 
 :::
 
 ### Display (Lab 6)
+
+> WRITE: Circuits 4A–4C: the LCD, the temperature sensor and the Who Am I? game. Connect it to metadata+: 4A and 4B are the direct ancestors of the touchscreen and the DHT22.
 
 ::: reel
 ![Circuit 4A: LCD showing Hello, world!](assets/video/lab6_4a_lcd_hello.mp4 "4A: LCD “Hello, world!”")
