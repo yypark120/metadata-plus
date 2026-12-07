@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metadata+</title>
+<meta name="description" content="A camera-mounted field tool that records local heat and humidity with every photo, for environmental justice documentation.">
+<meta name="author" content="John Park">
+<meta property="og:title" content="metadata+">
+<meta property="og:description" content="A camera-mounted field tool that records local heat and humidity with every photo, for environmental justice documentation.">
+<meta property="og:image" content="assets/renders/01_hero_screen_side.png">
+<meta name="theme-color" content="#1d1f21">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">metadata+</a>
+    <nav aria-label="Sections"><a href="#the-problem">The problem</a><a href="#the-device">The device</a><a href="#building-it">Building it</a><a href="#field-test">Field test</a><a href="#making-skills">Making skills</a><a href="#limitations">Limitations</a><a href="#reflection">Reflection</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-text">
+        <h1>metadata+</h1>
+        <aside class="write"><span>To write</span>One sentence: what metadata+ is and who it's for. This shows big at the top of the page.</aside>
+        <p class="context">SI 436, University of Michigan, Fall 2026</p>
+      </div>
+      <div class="hero-img"><figure><img src="assets/renders/01_hero_screen_side.png" alt="CAD render of metadata+: a white case with a touchscreen and a vented sensor pod, on a camera hot-shoe foot" loading="lazy" decoding="async"></figure></div>
+    </div>
+  </section>
+
+<section id="the-problem"><div class="wrap"><h2>The problem</h2>
+<aside class="write"><span>To write</span>The environmental justice issue: why the official temperature (one station at the airport) can understate heat where people actually live and work: pavement, few trees, bus stops. Draw on your discussion posts and readings (cite them in Sources). Who is affected, and why it matters.</aside>
+<aside class="write"><span>To write</span>The question you set out to answer, and why a photographer's tool: photos are how these stories get told, but they rarely carry the data.</aside>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/week10_sketch.jpg</code><span>Week 10 concept sketch</span></div><figcaption>First sketch of the idea (Week 10).</figcaption></figure>
+</div></section>
+<section id="the-device"><div class="wrap"><h2>The device</h2>
+<aside class="write"><span>To write</span>What it is and how someone uses it in the field: mount it, shoot, tag the surface, compare to the airport. Who it's for.</aside>
+<div class="figs grid">
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/on_camera_front.jpg</code><span>metadata+ mounted on a Sony a6400</span></div><figcaption>On the a6400's hot shoe.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_readings.jpg</code><span>The readings screen showing temperature, humidity and the difference from the airport</span></div><figcaption>Readings screen: local temperature and humidity next to the airport's.</figcaption></figure>
+</div>
+<h3>How it works</h3>
+<table>
+<tr><th>Board</th><td>ESP32 with a 2.8" touchscreen (ESP32-2432S028R)</td></tr>
+<tr><th>Sensor</th><td>DHT22 temperature and humidity</td></tr>
+<tr><th>Camera link</th><td>Bluetooth Low Energy, Sony's remote-control protocol: every photo saves a mark</td></tr>
+<tr><th>Comparison</th><td>National Weather Service API, Ann Arbor airport (KARB), over HTTPS</td></tr>
+<tr><th>Data</th><td>Up to 100 marks in flash (temperature °F, humidity, surface tag, time), exported as CSV</td></tr>
+<tr><th>Enclosure</th><td>Parametric OpenSCAD model, printed in PLA Tough+, screwless snap fit</td></tr>
+</table>
+<div class="figs grid3">
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_readings.jpg</code><span>Readings screen</span></div><figcaption>Readings</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_context.jpg</code><span>Context screen with the environmental justice question</span></div><figcaption>Context and question</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_log.jpg</code><span>Saved marks log screen</span></div><figcaption>Saved marks</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_camera.jpg</code><span>Camera link screen</span></div><figcaption>Camera link</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_tags.jpg</code><span>Surface tag picker after a photo</span></div><figcaption>Surface tags</figcaption></figure>
+</div>
+</div></section>
+<section id="building-it"><div class="wrap"><h2>Building it</h2>
+<aside class="write"><span>To write</span>The design process from sketch to final: measuring the board, test prints, the fit ring, the case, the firmware, then the added features (surface tags, camera link). This is the Problem-Based Project section: cover problem, design, iterations and troubleshooting. 300+ words across this section and "The problem".</aside>
+<h3>The enclosure</h3>
+<figure><img src="assets/renders/03_exploded.png" alt="Exploded view: shell, board, bezel, sensor and grille cap" loading="lazy" decoding="async"><figcaption>Exploded view of the v3 case: shell with built-in camera foot, board, bezel, sensor and snap-on grille cap.</figcaption></figure>
+<aside class="write"><span>To write</span>Why you modeled it in code (OpenSCAD): every measurement is a named variable, so one change regenerates every part.</aside>
+<figure><img src="assets/renders/06_code_to_model.png" alt="Parameter code beside the model it generates" loading="lazy" decoding="async"><figcaption>Every dimension in the model is a named variable.</figcaption></figure>
+<h3>Iterations</h3>
+<aside class="write"><span>To write</span>Walk through the iterations below: what each one tested and what you changed after it.</aside>
+<div class="figs grid">
+<figure><img src="assets/renders/foot_test_render.png" alt="Three test feet for the camera&#x27;s hot shoe" loading="lazy" decoding="async"><figcaption>Test feet at 18.0, 18.2 and 18.4 mm to find the hot-shoe fit.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/test_feet.jpg</code><span>Printed test feet</span></div><figcaption>The printed test feet.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/fit_ring.jpg</code><span>Fit ring checking the board&#x27;s mounting holes</span></div><figcaption>A 12-minute fit ring to check the board's hole spacing before the full print.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/draft_case.jpg</code><span>Draft case with blocked vents</span></div><figcaption>Draft case: the vent slots printed shut.</figcaption></figure>
+<figure><img src="assets/renders/v2_case_render.png" alt="Earlier case render with the sensor on its edge" loading="lazy" decoding="async"><figcaption>v2: the sensor stood on its edge in a narrow pod.</figcaption></figure>
+<figure><img src="assets/renders/04_section_sensor_pod.png" alt="Cross-section of the v3 sensor pod" loading="lazy" decoding="async"><figcaption>v3: the pod widened so the sensor lies flat, held off the warm case wall.</figcaption></figure>
+<figure><img src="assets/renders/05_cap_fit_variants.png" alt="Six grille caps with different crush-rib sizes" loading="lazy" decoding="async"><figcaption>Six cap variants printed at once to tune the press fit.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/final_print.jpg</code><span>The final printed case</span></div><figcaption>Final print in PLA Tough+.</figcaption></figure>
+</div>
+<h3>Troubleshooting</h3>
+<aside class="write"><span>To write</span>Two or three problems and how you found the cause. From your notes: blank screen (wrong display driver), the WiFi failing on the hotspot name, the board crashing from low memory once Bluetooth was added, missed camera shots, the loose sensor cap.</aside>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/board_wiring.jpg</code><span>Wiring and board</span></div><figcaption>The board and sensor wiring, no soldering.</figcaption></figure>
+</div></section>
+<section id="field-test"><div class="wrap"><h2>Field test</h2>
+<aside class="write"><span>To write</span>Where and when you tested, and what you found. Compare surfaces (PAVED / GRASS / SHADE / OTHER) and the gap from the airport. Note the weather.</aside>
+<div class="figs grid">
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_photo_1.jpg</code><span>A field photo</span></div><figcaption>A photo from the field test.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_mark_1.jpg</code><span>The device&#x27;s screen at the moment of that photo</span></div><figcaption>The mark the device saved for that photo.</figcaption></figure>
+</div>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_chart.png</code><span>Chart of field readings by surface</span></div><figcaption>Field readings by surface compared with the airport station.</figcaption></figure>
+</div></section>
+<section id="making-skills"><div class="wrap"><h2>Making skills</h2>
+<aside class="write"><span>To write</span>The skills you built in the course, one short paragraph each, with a photo or homework reflection for each. Week 14 list: paper prototyping, thermoplastics, microcontrollers + sensors, soldering, 3D printing (certification), EJ research. Name which 5 lab assignments you did (Breaker Space, Light, Sound, Motion, Display, Robot). 300+ words.</aside>
+<div class="figs grid3">
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_paper_prototype.jpg</code><span>Paper prototype</span></div><figcaption>Paper prototyping</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_thermoplastics.jpg</code><span>Thermoplastics</span></div><figcaption>Thermoplastics</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_microcontrollers.jpg</code><span>Microcontrollers and sensors</span></div><figcaption>Microcontrollers and sensors</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_soldering.jpg</code><span>Soldering</span></div><figcaption>Soldering</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_3d_printing.jpg</code><span>3D printing</span></div><figcaption>3D printing</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_display.jpg</code><span>Display lab</span></div><figcaption>Display</figcaption></figure>
+</div>
+<h3>Computational thinking</h3>
+<aside class="write"><span>To write</span>Where you used each one in this project. Decomposition (the device split into parts built one at a time). Pattern recognition (comparing surfaces against the airport; every weather address redirecting to HTTPS). Abstraction (heat exposure reduced to temperature, humidity, surface, time). Algorithmic design (shutter → mark → tag → CSV, and the measure → print → test → adjust loop).</aside>
+</div></section>
+<section id="limitations"><div class="wrap"><h2>Limitations</h2>
+<aside class="write"><span>To write</span>What this prototype can't do: sun on the case reads warm, one sensor is one spot, the DHT22 is a low-cost sensor and not calibrated, the airport is a single official station, the gloomy-weather test.</aside>
+</div></section>
+<section id="reflection"><div class="wrap"><h2>Reflection</h2>
+<h3>A setback</h3>
+<aside class="write"><span>To write</span>One setback and how you overcame it. 300+ words across this section.</aside>
+<h3>A triumph</h3>
+<aside class="write"><span>To write</span>One triumph and why it felt like one.</aside>
+</div></section>
+<section id="sources-ai-use"><div class="wrap"><h2>Sources &amp; AI use</h2>
+<aside class="write"><span>To write</span>Your citations (readings, discussion posts, the NWS API, the Sony protocol sources: github.com/gkoh/furble and github.com/coral/freemote).</aside>
+<aside class="write"><span>To write</span>AI disclosure: what AI helped with (firmware code, CAD, the website layout) and what was yours (the idea, design decisions, testing, all of the writing).</aside>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="mono">metadata+</span> &middot; John Park &middot; 2026</p>
+  </div>
+</footer>
+</body>
+</html>

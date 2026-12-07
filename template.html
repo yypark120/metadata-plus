@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="{{AUTHOR}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="assets/renders/01_hero_screen_side.png">
+<meta name="theme-color" content="#1d1f21">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">metadata+</a>
+    <nav aria-label="Sections">{{NAV}}</nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-text">
+        <h1>metadata+</h1>
+        {{TAGLINE}}
+        <p class="context">{{CONTEXT}}</p>
+      </div>
+      <div class="hero-img">{{HERO}}</div>
+    </div>
+  </section>
+
+{{BODY}}
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="mono">metadata+</span> &middot; {{AUTHOR}} &middot; {{YEAR}}</p>
+  </div>
+</footer>
+</body>
+</html>

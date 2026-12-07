@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Builds index.html from content.md. No installs needed.
+
+    python3 build.py
+
+What you can write in content.md
+  # Section title            a new section (gets a nav link)
+  ## Subheading / ### Small heading
+  plain paragraphs           blank line between them
+  **bold**, *italic*, `code`, [link text](https://...)
+  - list item / 1. numbered item
+  ![alt text](assets/photos/name.jpg "caption")   a figure. If the file isn't there yet,
+                                                  the page shows a dashed "photo to add" box.
+  ::: grid                   start a grid of figures (2 or 3 across); end with :::
+  ::: wide                   a full-width figure block; end with :::
+  > WRITE: note to self      a dashed writing slot. Delete it once you've written that part.
+  <!-- comment -->           hidden note, not shown on the page
+
+The build prints a word count per section (writing slots and captions don't count).
+"""
+import html, os, re, sys, datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, "content.md")
+OUT = os.path.join(ROOT, "index.html")
+TPL = os.path.join(ROOT, "template.html")
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?!\w)", r"<em>\1</em>", s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+               lambda m: f'<a href="{m.group(2)}"' + (' rel="noopener"' if m.group(2).startswith("http") else "") + f">{m.group(1)}</a>", s)
+    return s
+
+
+missing = []
+
+
+def figure(alt, src, cap):
+    alt_e = html.escape(alt)
+    cap_html = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
+    if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
+        return f'<figure><img src="{html.escape(src)}" alt="{alt_e}" loading="lazy" decoding="async">{cap_html}</figure>'
+    missing.append(src)
+    return (f'<figure class="todo-photo"><div class="ph"><span>Photo to add</span>'
+            f'<code>{html.escape(src)}</code><span>{alt_e}</span></div>{cap_html}</figure>')
+
+
+IMG = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$')
+
+
+def convert(md):
+    md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
+    lines = md.split("\n")
+    out, sections, para, lst = [], [], [], None
+    counts = {}
+    cur = None
+
+    def words(t):
+        if cur is not None:
+            counts[cur] = counts.get(cur, 0) + len(re.findall(r"[A-Za-z0-9'’]+", t))
+
+    def flush():
+        nonlocal para, lst
+        if para:
+            t = " ".join(para)
+            words(t)
+            out.append(f"<p>{inline(t)}</p>")
+            para = []
+        if lst:
+            tag, items = lst
+            for it in items: words(it)
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>")
+            lst = None
+
+    open_section = False
+    for raw in lines:
+        line = raw.rstrip()
+        if not line.strip():
+            flush(); continue
+        m = re.match(r"^(#{1,3})\s+(.*)$", line)
+        if m:
+            flush()
+            lvl, title = len(m.group(1)), m.group(2).strip()
+            if lvl == 1:
+                if open_section: out.append("</div></section>")
+                cur = title
+                counts.setdefault(cur, 0)
+                sections.append((slug(title), title))
+                out.append(f'<section id="{slug(title)}"><div class="wrap"><h2>{inline(title)}</h2>')
+                open_section = True
+            else:
+                out.append(f"<h{lvl+1}>{inline(title)}</h{lvl+1}>")
+            continue
+        if line.startswith("::: "):
+            flush(); kind = line[4:].strip()
+            out.append(f'<div class="figs {html.escape(kind)}">'); continue
+        if line.strip() == ":::":
+            flush(); out.append("</div>"); continue
+        m = IMG.match(line.strip())
+        if m:
+            flush(); out.append(figure(m.group(1), m.group(2), m.group(3) or "")); continue
+        if line.startswith("> WRITE:"):
+            flush()
+            out.append(f'<aside class="write"><span>To write</span>{inline(line[8:].strip())}</aside>'); continue
+        if line.startswith("> "):
+            flush(); t = line[2:]; words(t)
+            out.append(f"<blockquote>{inline(t)}</blockquote>"); continue
+        if line.lstrip().startswith("<"):
+            flush(); out.append(line); continue
+        m = re.match(r"^\s*(-|\d+\.)\s+(.*)$", line)
+        if m:
+            if para: flush()
+            tag = "ul" if m.group(1) == "-" else "ol"
+            if lst and lst[0] != tag: flush()
+            if not lst: lst = (tag, [])
+            lst[1].append(m.group(2)); continue
+        if lst and raw.startswith("  "):
+            lst[1][-1] += " " + line.strip(); continue
+        para.append(line.strip())
+    flush()
+    if open_section: out.append("</div></section>")
+    return "\n".join(out), sections, counts
+
+
+def main():
+    md = open(SRC, encoding="utf-8").read()
+    # front matter: key: value lines between --- markers
+    meta = {}
+    fm = re.match(r"^---\n(.*?)\n---\n", md, re.S)
+    if fm:
+        for l in fm.group(1).splitlines():
+            if ":" in l:
+                k, v = l.split(":", 1); meta[k.strip()] = v.strip()
+        md = md[fm.end():]
+    body, sections, counts = convert(md)
+    nav = "".join(f'<a href="#{s}">{html.escape(t)}</a>' for s, t in sections if t.lower() not in ("sources & ai use",))
+    tagline = meta.get("tagline", "")
+    tag_html = (f'<p class="lede">{inline(tagline)}</p>' if tagline and not tagline.startswith("WRITE")
+                else f'<aside class="write"><span>To write</span>{inline(tagline[6:].strip() if tagline.startswith("WRITE") else "One sentence: what metadata+ is and who it is for.")}</aside>')
+    hero_img = meta.get("hero", "")
+    page = open(TPL, encoding="utf-8").read()
+    page = (page.replace("{{TITLE}}", html.escape(meta.get("title", "metadata+")))
+                .replace("{{DESCRIPTION}}", html.escape(meta.get("description", "")))
+                .replace("{{AUTHOR}}", html.escape(meta.get("author", "")))
+                .replace("{{CONTEXT}}", inline(meta.get("context", "")))
+                .replace("{{TAGLINE}}", tag_html)
+                .replace("{{HERO}}", figure(meta.get("hero_alt", ""), hero_img, "") if hero_img else "")
+                .replace("{{NAV}}", nav)
+                .replace("{{BODY}}", body)
+                .replace("{{YEAR}}", str(datetime.date.today().year)))
+    open(OUT, "w", encoding="utf-8").write(page)
+
+    print("Built index.html\n\nWords per section (300+ needed for the graded ones):")
+    for t, n in counts.items():
+        print(f"  {n:5d}  {t}")
+    slots = len(re.findall(r"^> WRITE:", md, re.M))
+    print(f"\nWriting slots left: {slots}")
+    if missing:
+        print(f"Photos still to add ({len(set(missing))}):")
+        for m in dict.fromkeys(missing): print("  ", m)
+
+
+if __name__ == "__main__":
+    main()
