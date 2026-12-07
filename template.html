@@ -45,5 +45,31 @@
     <p><span class="mono">metadata+</span> &middot; {{AUTHOR}} &middot; {{YEAR}}</p>
   </div>
 </footer>
+<script>
+// Highlight the section you're reading in the top bar (orange). Page works fine without it.
+(() => {
+  const nav = document.querySelector('.bar nav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  const links = new Map([...nav.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  let current = null;
+  const set = id => {
+    if (id === current) return;
+    current = id;
+    links.forEach((a, key) => a.setAttribute('aria-current', key === id ? 'true' : 'false'));
+    const a = links.get(id);
+    if (a) nav.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });   // keep it visible on narrow screens
+  };
+  // a section counts as "current" once it crosses a line ~35% down the screen
+  const io = new IntersectionObserver(entries => {
+    const visible = sections.filter(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= window.innerHeight * 0.35 && r.bottom > window.innerHeight * 0.35;
+    });
+    set(visible.length ? visible[0].id : null);
+  }, { rootMargin: '-35% 0px -64% 0px' });
+  sections.forEach(s => io.observe(s));
+})();
+</script>
 </body>
 </html>

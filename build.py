@@ -43,6 +43,16 @@ def inline(s):
 missing = []
 
 
+def has_audio(path):
+    """True if the video has a sound track (needs ffprobe; without it, assume silent)."""
+    import shutil, subprocess
+    if not shutil.which("ffprobe"):
+        return False
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                        "stream=index", "-of", "csv=p=0", path], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
 def figure(alt, src, cap):
     alt_e = html.escape(alt)
     cap_html = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
@@ -51,7 +61,8 @@ def figure(alt, src, cap):
         stem = os.path.splitext(os.path.basename(src))[0]
         poster = f"assets/photos/{stem}.jpg"
         p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
-        return (f'<figure class="clip"><video src="{html.escape(src)}"{p_attr} controls muted loop playsinline '
+        mute = "" if has_audio(os.path.join(ROOT, src)) else " muted"   # clips with sound keep it
+        return (f'<figure class="clip"><video src="{html.escape(src)}"{p_attr} controls{mute} playsinline '
                 f'preload="none" aria-label="{alt_e}"></video>{cap_html}</figure>')
     if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
         return f'<figure><img src="{html.escape(src)}" alt="{alt_e}" loading="lazy" decoding="async">{cap_html}</figure>'

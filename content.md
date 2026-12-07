@@ -138,7 +138,7 @@ HOW TO EDIT
 
 ### Light (Lab 3)
 
-::: grid4
+::: reel
 ![Circuit 1A: blinking LED](assets/video/lab3_1a_blink.mp4 "1A: Blink an LED.")
 ![Circuit 1B: potentiometer controlling the LED](assets/video/lab3_1b_potentiometer.mp4 "1B: Potentiometer.")
 ![Circuit 1C: photoresistor night-light](assets/video/lab3_1c_photoresistor.mp4 "1C: Photoresistor.")
@@ -147,13 +147,17 @@ HOW TO EDIT
 
 ### Sound (Lab 4)
 
-<!-- Lab 4 videos are only in your Google Drive folder (linked on Canvas). Save stills or clips as
-     assets/video/lab4_2a_buzzer.mp4 etc., or a photo as assets/photos/lab4_sound.jpg -->
-![Lab 4: buzzer circuit](assets/photos/lab4_sound.jpg "Sound (Circuits 2A–2C). Videos are in your Drive folder.")
+While I was completing Lab 4, I learned about how pitch frequency is determined by values in the Arduino IDE and how random number selection can be populated to create games such as the Simon Says exercise (2C). The central coding theme of each of these sound exercises is the loop function (if/for loops), and learning how to program a reset functionality allows for repeated use of a program conditional on user input, rather than having it loop forever. Additionally, I learned (and mastered) the importance of constants in mapping the LEDs and buttons to specific areas. Even with increasingly complex code, making sure that your constants are set is critical to an efficient program.
+
+::: reel
+![Circuit 2A: buzzer playing notes](assets/video/lab4_2a_buzzer.mp4 "2A: Buzzer.")
+![Circuit 2B: digital trumpet](assets/video/lab4_2b_trumpet.mp4 "2B: Digital trumpet.")
+![Circuit 2C: Simon Says game](assets/video/lab4_2c_simon_says.mp4 "2C: Simon Says.")
+:::
 
 ### Motion (Lab 5)
 
-::: grid4
+::: reel
 ![Circuit 3A: servo motor turned by a potentiometer](assets/video/lab5_3a_servo.mp4 "3A: Servo motor.")
 ![Circuit 3B: ultrasonic distance sensor lighting an LED](assets/video/lab5_3b_distance.mp4 "3B: Distance sensor.")
 ![Circuit 3C: motion alarm with LED and buzzer](assets/video/lab5_3c_motion_alarm.mp4 "3C: Motion alarm.")
@@ -161,7 +165,7 @@ HOW TO EDIT
 
 ### Display (Lab 6)
 
-::: grid4
+::: reel
 ![Circuit 4A: LCD showing Hello, world!](assets/video/lab6_4a_lcd_hello.mp4 "4A: LCD “Hello, world!”")
 ![Circuit 4B: LCD showing temperature in Celsius and Fahrenheit](assets/video/lab6_4b_temperature.mp4 "4B: Temperature sensor, the first °F reading of the semester.")
 ![Circuit 4C: Who Am I? game on the LCD](assets/video/lab6_4c_who_am_i.mp4 "4C: “Who Am I?” game.")
