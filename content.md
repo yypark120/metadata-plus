@@ -102,10 +102,6 @@ HOW TO EDIT
 
 <!-- Your submissions on Canvas (SI 436 001 FA 2026). Lab 7: Robot was the one you skipped (5 of 7). -->
 
-## Maker Lab certification
-
-> WRITE: The certification modules (policies, basic tools and safety, sewing and embroidery, soldering) plus the 3D printer modules you needed for the case. What it unlocked: 24/7 access, and the X1 Carbon.
-
 ## Paper prototyping (Lab 1)
 
 > WRITE: "Just Plant", the plant-care app you prototyped on paper. One or two sentences on a design decision you made, and how low-fidelity prototyping showed up later (sketching the metadata+ screens and case before building).
@@ -123,13 +119,13 @@ HOW TO EDIT
 
 > WRITE: What you took apart (an iClicker remote), the components you identified and what each does. How knowing what's on a board helped later (reading the CYD board, its connectors and its sensor port).
 
-::: grid3 crop
-![The iClicker's board with the integrated circuit circled](assets/photos/lab2_ic.jpg "Integrated circuit, the microcontroller (U6).")
-![Surface-mount resistor circled](assets/photos/lab2_resistor.jpg "Surface-mount resistor (R59).")
-![Surface-mount capacitor circled](assets/photos/lab2_capacitor.jpg "Surface-mount capacitor (C11/C16).")
-![Transistor circled](assets/photos/lab2_transistor.jpg "Transistor (Q1).")
-![LED circled on the button board](assets/photos/lab2_led.jpg "LED (D6).")
-![Push-button switch circled](assets/photos/lab2_switch.jpg "Tactile push-button switch (S1).")
+::: tiles
+![Integrated circuit circled on the iClicker board](assets/photos/lab2_ic_zoom.jpg "Integrated circuit (U6)")
+![Surface-mount resistor circled](assets/photos/lab2_resistor_zoom.jpg "Resistor (R59)")
+![Surface-mount capacitor circled](assets/photos/lab2_capacitor_zoom.jpg "Capacitor (C11/C16)")
+![Transistor circled](assets/photos/lab2_transistor_zoom.jpg "Transistor (Q1)")
+![LED circled](assets/photos/lab2_led_zoom.jpg "LED (D6)")
+![Push-button switch circled](assets/photos/lab2_switch_zoom.jpg "Push-button switch (S1)")
 :::
 
 ## Microcontrollers: light, sound, motion and display (Labs 3–6)

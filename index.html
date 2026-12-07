@@ -38,42 +38,34 @@
   </section>
 
 <section id="the-problem"><div class="wrap"><h2>The problem</h2>
-<aside class="write"><span>To write</span>The environmental justice issue: why the official temperature (one station at the airport) can understate heat where people actually live and work: pavement, few trees, bus stops. Draw on your discussion posts and readings (cite them in Sources). Who is affected, and why it matters.</aside>
-<aside class="write"><span>To write</span>The question you set out to answer, and why a photographer's tool: photos are how these stories get told, but they rarely carry the data.</aside>
-<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/week10_sketch.jpg</code><span>Week 10 concept sketch</span></div><figcaption>First sketch of the idea (Week 10).</figcaption></figure>
+<div class="row"><div class="txt"><aside class="write"><span>To write</span>The environmental justice issue: why the official temperature (one station at the airport) can understate heat where people actually live and work: pavement, few trees, bus stops. Draw on your discussion posts and readings (cite them in Sources). Who is affected, and why it matters.</aside>
+<aside class="write"><span>To write</span>The question you set out to answer, and why a photographer's tool: photos are how these stories get told, but they rarely carry the data.</aside></div><div class="media"><figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/week10_sketch.jpg</code><span>Week 10 concept sketch</span></div><figcaption>First sketch of the idea (Week 10).</figcaption></figure></div></div>
 </div></section>
 <section id="the-device"><div class="wrap"><h2>The device</h2>
-<aside class="write"><span>To write</span>What it is and how someone uses it in the field: mount it, shoot, tag the surface, compare to the airport. Who it's for.</aside>
-<div class="figs grid">
+<div class="row"><div class="txt"><aside class="write"><span>To write</span>What it is and how someone uses it in the field: mount it, shoot, tag the surface, compare to the airport. Who it's for.</aside></div><div class="media"><div class="figs grid">
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/on_camera_front.jpg</code><span>metadata+ mounted on a Sony a6400</span></div><figcaption>On the a6400's hot shoe.</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_readings.jpg</code><span>The readings screen showing temperature, humidity and the difference from the airport</span></div><figcaption>Readings screen: local temperature and humidity next to the airport's.</figcaption></figure>
-</div>
-<h3>How it works</h3>
-<table>
+</div></div></div>
+<div class="row"><div class="txt"><h3>How it works</h3><table>
 <tr><th>Board</th><td>ESP32 with a 2.8" touchscreen (ESP32-2432S028R)</td></tr>
 <tr><th>Sensor</th><td>DHT22 temperature and humidity</td></tr>
 <tr><th>Camera link</th><td>Bluetooth Low Energy, Sony's remote-control protocol: every photo saves a mark</td></tr>
 <tr><th>Comparison</th><td>National Weather Service API, Ann Arbor airport (KARB), over HTTPS</td></tr>
 <tr><th>Data</th><td>Up to 100 marks in flash (temperature °F, humidity, surface tag, time), exported as CSV</td></tr>
 <tr><th>Enclosure</th><td>Parametric OpenSCAD model, printed in PLA Tough+, screwless snap fit</td></tr>
-</table>
-<div class="figs grid3">
+</table></div><div class="media"><div class="figs grid3">
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_readings.jpg</code><span>Readings screen</span></div><figcaption>Readings</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_context.jpg</code><span>Context screen with the environmental justice question</span></div><figcaption>Context and question</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_log.jpg</code><span>Saved marks log screen</span></div><figcaption>Saved marks</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_camera.jpg</code><span>Camera link screen</span></div><figcaption>Camera link</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/screen_tags.jpg</code><span>Surface tag picker after a photo</span></div><figcaption>Surface tags</figcaption></figure>
-</div>
+</div></div></div>
 </div></section>
 <section id="building-it"><div class="wrap"><h2>Building it</h2>
-<aside class="write"><span>To write</span>The design process from sketch to final: measuring the board, test prints, the fit ring, the case, the firmware, then the added features (surface tags, camera link). This is the Problem-Based Project section: cover problem, design, iterations and troubleshooting. 300+ words across this section and "The problem".</aside>
-<h3>The enclosure</h3>
-<figure><img src="assets/renders/03_exploded.png" alt="Exploded view: shell, board, bezel, sensor and grille cap" loading="lazy" decoding="async"><figcaption>Exploded view of the v3 case: shell with built-in camera foot, board, bezel, sensor and snap-on grille cap.</figcaption></figure>
-<aside class="write"><span>To write</span>Why you modeled it in code (OpenSCAD): every measurement is a named variable, so one change regenerates every part.</aside>
-<figure><img src="assets/renders/06_code_to_model.png" alt="Parameter code beside the model it generates" loading="lazy" decoding="async"><figcaption>Every dimension in the model is a named variable.</figcaption></figure>
-<h3>Iterations</h3>
-<aside class="write"><span>To write</span>Walk through the iterations below: what each one tested and what you changed after it.</aside>
-<div class="figs grid">
+<div class="solo"><aside class="write"><span>To write</span>The design process from sketch to final: measuring the board, test prints, the fit ring, the case, the firmware, then the added features (surface tags, camera link). This is the Problem-Based Project section: cover problem, design, iterations and troubleshooting. 300+ words across this section and "The problem".</aside></div>
+<div class="row"><div class="txt"><h3>The enclosure</h3><aside class="write"><span>To write</span>Why you modeled it in code (OpenSCAD): every measurement is a named variable, so one change regenerates every part.</aside></div><div class="media"><figure><img src="assets/renders/03_exploded.png" alt="Exploded view: shell, board, bezel, sensor and grille cap" loading="lazy" decoding="async"><figcaption>Exploded view of the v3 case: shell with built-in camera foot, board, bezel, sensor and snap-on grille cap.</figcaption></figure>
+<figure><img src="assets/renders/06_code_to_model.png" alt="Parameter code beside the model it generates" loading="lazy" decoding="async"><figcaption>Every dimension in the model is a named variable.</figcaption></figure></div></div>
+<div class="row"><div class="txt"><h3>Iterations</h3><aside class="write"><span>To write</span>Walk through the iterations below: what each one tested and what you changed after it.</aside></div><div class="media"><div class="figs grid">
 <figure><img src="assets/renders/foot_test_render.png" alt="Three test feet for the camera&#x27;s hot shoe" loading="lazy" decoding="async"><figcaption>Test feet at 18.0, 18.2 and 18.4 mm to find the hot-shoe fit.</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/test_feet.jpg</code><span>Printed test feet</span></div><figcaption>The printed test feet.</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/fit_ring.jpg</code><span>Fit ring checking the board&#x27;s mounting holes</span></div><figcaption>A 12-minute fit ring to check the board's hole spacing before the full print.</figcaption></figure>
@@ -82,92 +74,72 @@
 <figure><img src="assets/renders/04_section_sensor_pod.png" alt="Cross-section of the v3 sensor pod" loading="lazy" decoding="async"><figcaption>v3: the pod widened so the sensor lies flat, held off the warm case wall.</figcaption></figure>
 <figure><img src="assets/renders/05_cap_fit_variants.png" alt="Six grille caps with different crush-rib sizes" loading="lazy" decoding="async"><figcaption>Six cap variants printed at once to tune the press fit.</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/final_print.jpg</code><span>The final printed case</span></div><figcaption>Final print in PLA Tough+.</figcaption></figure>
-</div>
-<h3>Troubleshooting</h3>
-<aside class="write"><span>To write</span>Two or three problems and how you found the cause. From your notes: blank screen (wrong display driver), the WiFi failing on the hotspot name, the board crashing from low memory once Bluetooth was added, missed camera shots, the loose sensor cap.</aside>
-<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/board_wiring.jpg</code><span>Wiring and board</span></div><figcaption>The board and sensor wiring, no soldering.</figcaption></figure>
+</div></div></div>
+<div class="row"><div class="txt"><h3>Troubleshooting</h3><aside class="write"><span>To write</span>Two or three problems and how you found the cause. From your notes: blank screen (wrong display driver), the WiFi failing on the hotspot name, the board crashing from low memory once Bluetooth was added, missed camera shots, the loose sensor cap.</aside></div><div class="media"><figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/board_wiring.jpg</code><span>Wiring and board</span></div><figcaption>The board and sensor wiring, no soldering.</figcaption></figure></div></div>
 </div></section>
 <section id="field-test"><div class="wrap"><h2>Field test</h2>
-<aside class="write"><span>To write</span>Where and when you tested, and what you found. Compare surfaces (PAVED / GRASS / SHADE / OTHER) and the gap from the airport. Note the weather.</aside>
-<div class="figs grid">
+<div class="row"><div class="txt"><aside class="write"><span>To write</span>Where and when you tested, and what you found. Compare surfaces (PAVED / GRASS / SHADE / OTHER) and the gap from the airport. Note the weather.</aside></div><div class="media"><div class="figs grid">
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_photo_1.jpg</code><span>A field photo</span></div><figcaption>A photo from the field test.</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_mark_1.jpg</code><span>The device&#x27;s screen at the moment of that photo</span></div><figcaption>The mark the device saved for that photo.</figcaption></figure>
 </div>
-<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_chart.png</code><span>Chart of field readings by surface</span></div><figcaption>Field readings by surface compared with the airport station.</figcaption></figure>
+<figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/field_chart.png</code><span>Chart of field readings by surface</span></div><figcaption>Field readings by surface compared with the airport station.</figcaption></figure></div></div>
 </div></section>
 <section id="making-skills"><div class="wrap"><h2>Making skills</h2>
-<aside class="write"><span>To write</span>A short intro: the course built skills one lab at a time, and each one fed into metadata+. 300+ words across this whole section. You can draw on your lab write-ups (week 14 says so).</aside>
-<h3>Maker Lab certification</h3>
-<aside class="write"><span>To write</span>The certification modules (policies, basic tools and safety, sewing and embroidery, soldering) plus the 3D printer modules you needed for the case. What it unlocked: 24/7 access, and the X1 Carbon.</aside>
-<h3>Paper prototyping (Lab 1)</h3>
-<aside class="write"><span>To write</span>"Just Plant", the plant-care app you prototyped on paper. One or two sentences on a design decision you made, and how low-fidelity prototyping showed up later (sketching the metadata+ screens and case before building).</aside>
-<figure><img src="assets/photos/lab1_overview.jpg" alt="The full Just Plant paper prototype: Today, All Plants, Trips, Profile and Plant Info screens" loading="lazy" decoding="async"><figcaption>The full set of screens laid out.</figcaption></figure>
+<div class="solo"><aside class="write"><span>To write</span>A short intro: the course built skills one lab at a time, and each one fed into metadata+. 300+ words across this whole section. You can draw on your lab write-ups (week 14 says so).</aside></div>
+<div class="row"><div class="txt"><h3>Paper prototyping (Lab 1)</h3><aside class="write"><span>To write</span>"Just Plant", the plant-care app you prototyped on paper. One or two sentences on a design decision you made, and how low-fidelity prototyping showed up later (sketching the metadata+ screens and case before building).</aside></div><div class="media"><figure><img src="assets/photos/lab1_overview.jpg" alt="The full Just Plant paper prototype: Today, All Plants, Trips, Profile and Plant Info screens" loading="lazy" decoding="async"><figcaption>The full set of screens laid out.</figcaption></figure>
 <div class="figs grid4">
 <figure><img src="assets/photos/lab1_today.jpg" alt="Today screen with paper DONE tabs" loading="lazy" decoding="async"><figcaption>Today: tasks with status colors and paper DONE tabs.</figcaption></figure>
 <figure><img src="assets/photos/lab1_all_plants.jpg" alt="All Plants and Plant Info screens" loading="lazy" decoding="async"><figcaption>All Plants and Plant Info.</figcaption></figure>
 <figure><img src="assets/photos/lab1_trips.jpg" alt="Trips screen with away mode" loading="lazy" decoding="async"><figcaption>Trips, with away mode.</figcaption></figure>
 <figure><img src="assets/photos/lab1_profile.jpg" alt="Profile screen" loading="lazy" decoding="async"><figcaption>Profile.</figcaption></figure>
-</div>
-<h3>Breaker Space (Lab 2)</h3>
-<aside class="write"><span>To write</span>What you took apart (an iClicker remote), the components you identified and what each does. How knowing what's on a board helped later (reading the CYD board, its connectors and its sensor port).</aside>
-<div class="figs grid3 crop">
-<figure><img src="assets/photos/lab2_ic.jpg" alt="The iClicker&#x27;s board with the integrated circuit circled" loading="lazy" decoding="async"><figcaption>Integrated circuit, the microcontroller (U6).</figcaption></figure>
-<figure><img src="assets/photos/lab2_resistor.jpg" alt="Surface-mount resistor circled" loading="lazy" decoding="async"><figcaption>Surface-mount resistor (R59).</figcaption></figure>
-<figure><img src="assets/photos/lab2_capacitor.jpg" alt="Surface-mount capacitor circled" loading="lazy" decoding="async"><figcaption>Surface-mount capacitor (C11/C16).</figcaption></figure>
-<figure><img src="assets/photos/lab2_transistor.jpg" alt="Transistor circled" loading="lazy" decoding="async"><figcaption>Transistor (Q1).</figcaption></figure>
-<figure><img src="assets/photos/lab2_led.jpg" alt="LED circled on the button board" loading="lazy" decoding="async"><figcaption>LED (D6).</figcaption></figure>
-<figure><img src="assets/photos/lab2_switch.jpg" alt="Push-button switch circled" loading="lazy" decoding="async"><figcaption>Tactile push-button switch (S1).</figcaption></figure>
-</div>
-<h3>Microcontrollers: light, sound, motion and display (Labs 3–6)</h3>
-<aside class="write"><span>To write</span>The SparkFun Inventor's Kit circuits, and what each set taught you. Your Lab 3 reflection said the hardest project was also the most rewarding, and your Lab 4 note was about pitch frequency and constants. Connect it to metadata+: the LCD and temperature-sensor circuits (4A, 4B) are the direct ancestors of the touchscreen and the DHT22.</aside>
-<h4>Light (Lab 3)</h4>
-<div class="figs reel">
+</div></div></div>
+<div class="row"><div class="txt"><h3>Breaker Space (Lab 2)</h3><aside class="write"><span>To write</span>What you took apart (an iClicker remote), the components you identified and what each does. How knowing what's on a board helped later (reading the CYD board, its connectors and its sensor port).</aside></div><div class="media"><div class="figs tiles">
+<figure><img src="assets/photos/lab2_ic_zoom.jpg" alt="Integrated circuit circled on the iClicker board" loading="lazy" decoding="async"><figcaption>Integrated circuit (U6)</figcaption></figure>
+<figure><img src="assets/photos/lab2_resistor_zoom.jpg" alt="Surface-mount resistor circled" loading="lazy" decoding="async"><figcaption>Resistor (R59)</figcaption></figure>
+<figure><img src="assets/photos/lab2_capacitor_zoom.jpg" alt="Surface-mount capacitor circled" loading="lazy" decoding="async"><figcaption>Capacitor (C11/C16)</figcaption></figure>
+<figure><img src="assets/photos/lab2_transistor_zoom.jpg" alt="Transistor circled" loading="lazy" decoding="async"><figcaption>Transistor (Q1)</figcaption></figure>
+<figure><img src="assets/photos/lab2_led_zoom.jpg" alt="LED circled" loading="lazy" decoding="async"><figcaption>LED (D6)</figcaption></figure>
+<figure><img src="assets/photos/lab2_switch_zoom.jpg" alt="Push-button switch circled" loading="lazy" decoding="async"><figcaption>Push-button switch (S1)</figcaption></figure>
+</div></div></div>
+<div class="solo"><h3>Microcontrollers: light, sound, motion and display (Labs 3–6)</h3><aside class="write"><span>To write</span>The SparkFun Inventor's Kit circuits, and what each set taught you. Your Lab 3 reflection said the hardest project was also the most rewarding, and your Lab 4 note was about pitch frequency and constants. Connect it to metadata+: the LCD and temperature-sensor circuits (4A, 4B) are the direct ancestors of the touchscreen and the DHT22.</aside></div>
+<h4>Light (Lab 3)</h4><div class="media-full"><div class="figs reel">
 <figure class="clip"><video src="assets/video/lab3_1a_blink.mp4" poster="assets/photos/lab3_1a_blink.jpg" controls muted playsinline preload="none" aria-label="Circuit 1A: blinking LED"></video><figcaption>1A: Blink an LED.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab3_1b_potentiometer.mp4" poster="assets/photos/lab3_1b_potentiometer.jpg" controls muted playsinline preload="none" aria-label="Circuit 1B: potentiometer controlling the LED"></video><figcaption>1B: Potentiometer.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab3_1c_photoresistor.mp4" poster="assets/photos/lab3_1c_photoresistor.jpg" controls muted playsinline preload="none" aria-label="Circuit 1C: photoresistor night-light"></video><figcaption>1C: Photoresistor.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab3_1d_rgb_nightlight.mp4" poster="assets/photos/lab3_1d_rgb_nightlight.jpg" controls muted playsinline preload="none" aria-label="Circuit 1D: RGB night-light"></video><figcaption>1D: RGB night-light.</figcaption></figure>
-</div>
-<h4>Sound (Lab 4)</h4>
-<p>While I was completing Lab 4, I learned about how pitch frequency is determined by values in the Arduino IDE and how random number selection can be populated to create games such as the Simon Says exercise (2C). The central coding theme of each of these sound exercises is the loop function (if/for loops), and learning how to program a reset functionality allows for repeated use of a program conditional on user input, rather than having it loop forever. Additionally, I learned (and mastered) the importance of constants in mapping the LEDs and buttons to specific areas. Even with increasingly complex code, making sure that your constants are set is critical to an efficient program.</p>
-<div class="figs reel">
+</div></div>
+<div class="row"><div class="txt"><h4>Sound (Lab 4)</h4><p>While I was completing Lab 4, I learned about how pitch frequency is determined by values in the Arduino IDE and how random number selection can be populated to create games such as the Simon Says exercise (2C). The central coding theme of each of these sound exercises is the loop function (if/for loops), and learning how to program a reset functionality allows for repeated use of a program conditional on user input, rather than having it loop forever. Additionally, I learned (and mastered) the importance of constants in mapping the LEDs and buttons to specific areas. Even with increasingly complex code, making sure that your constants are set is critical to an efficient program.</p></div><div class="media"><div class="figs reel">
 <figure class="clip"><video src="assets/video/lab4_2a_buzzer.mp4" poster="assets/photos/lab4_2a_buzzer.jpg" controls playsinline preload="none" aria-label="Circuit 2A: buzzer playing notes"></video><figcaption>2A: Buzzer.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab4_2b_trumpet.mp4" poster="assets/photos/lab4_2b_trumpet.jpg" controls playsinline preload="none" aria-label="Circuit 2B: digital trumpet"></video><figcaption>2B: Digital trumpet.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab4_2c_simon_says.mp4" poster="assets/photos/lab4_2c_simon_says.jpg" controls playsinline preload="none" aria-label="Circuit 2C: Simon Says game"></video><figcaption>2C: Simon Says.</figcaption></figure>
-</div>
-<h4>Motion (Lab 5)</h4>
-<div class="figs reel">
+</div></div></div>
+<h4>Motion (Lab 5)</h4><div class="media-full"><div class="figs reel">
 <figure class="clip"><video src="assets/video/lab5_3a_servo.mp4" poster="assets/photos/lab5_3a_servo.jpg" controls muted playsinline preload="none" aria-label="Circuit 3A: servo motor turned by a potentiometer"></video><figcaption>3A: Servo motor.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab5_3b_distance.mp4" poster="assets/photos/lab5_3b_distance.jpg" controls muted playsinline preload="none" aria-label="Circuit 3B: ultrasonic distance sensor lighting an LED"></video><figcaption>3B: Distance sensor.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab5_3c_motion_alarm.mp4" poster="assets/photos/lab5_3c_motion_alarm.jpg" controls muted playsinline preload="none" aria-label="Circuit 3C: motion alarm with LED and buzzer"></video><figcaption>3C: Motion alarm.</figcaption></figure>
-</div>
-<h4>Display (Lab 6)</h4>
-<div class="figs reel">
+</div></div>
+<h4>Display (Lab 6)</h4><div class="media-full"><div class="figs reel">
 <figure class="clip"><video src="assets/video/lab6_4a_lcd_hello.mp4" poster="assets/photos/lab6_4a_lcd_hello.jpg" controls muted playsinline preload="none" aria-label="Circuit 4A: LCD showing Hello, world!"></video><figcaption>4A: LCD “Hello, world!”</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab6_4b_temperature.mp4" poster="assets/photos/lab6_4b_temperature.jpg" controls muted playsinline preload="none" aria-label="Circuit 4B: LCD showing temperature in Celsius and Fahrenheit"></video><figcaption>4B: Temperature sensor, the first °F reading of the semester.</figcaption></figure>
 <figure class="clip"><video src="assets/video/lab6_4c_who_am_i.mp4" poster="assets/photos/lab6_4c_who_am_i.jpg" controls muted playsinline preload="none" aria-label="Circuit 4C: Who Am I? game on the LCD"></video><figcaption>4C: “Who Am I?” game.</figcaption></figure>
-</div>
-<h3>Skills from the final project</h3>
-<aside class="write"><span>To write</span>What you learned building metadata+ that the labs didn't cover: CAD as code (OpenSCAD), 3D printing and tolerances (PLA Tough+), Bluetooth, web APIs, debugging memory. And environmental justice research: the ethics of who gets measured, and what a single airport station leaves out.</aside>
-<div class="figs grid3">
+</div></div>
+<div class="row"><div class="txt"><h3>Skills from the final project</h3><aside class="write"><span>To write</span>What you learned building metadata+ that the labs didn't cover: CAD as code (OpenSCAD), 3D printing and tolerances (PLA Tough+), Bluetooth, web APIs, debugging memory. And environmental justice research: the ethics of who gets measured, and what a single airport station leaves out.</aside></div><div class="media"><div class="figs grid3">
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_3d_printing.jpg</code><span>3D printer mid-print</span></div><figcaption>Printing the case on the X1 Carbon.</figcaption></figure>
 <figure class="todo-photo"><div class="ph"><span>Photo to add</span><code>assets/photos/skill_measuring.jpg</code><span>Calipers measuring the board</span></div><figcaption>Measuring the board for the CAD model.</figcaption></figure>
 <figure><img src="assets/renders/06_code_to_model.png" alt="Parameter code beside the model" loading="lazy" decoding="async"><figcaption>CAD written as code.</figcaption></figure>
-</div>
-<h3>Computational thinking</h3>
-<aside class="write"><span>To write</span>Where you used each one in this project. Decomposition (the device split into parts built one at a time). Pattern recognition (comparing surfaces against the airport; every weather address redirecting to HTTPS). Abstraction (heat exposure reduced to temperature, humidity, surface, time). Algorithmic design (shutter → mark → tag → CSV, and the measure → print → test → adjust loop).</aside>
+</div></div></div>
+<div class="solo"><h3>Computational thinking</h3><aside class="write"><span>To write</span>Where you used each one in this project. Decomposition (the device split into parts built one at a time). Pattern recognition (comparing surfaces against the airport; every weather address redirecting to HTTPS). Abstraction (heat exposure reduced to temperature, humidity, surface, time). Algorithmic design (shutter → mark → tag → CSV, and the measure → print → test → adjust loop).</aside></div>
 </div></section>
 <section id="limitations"><div class="wrap"><h2>Limitations</h2>
-<aside class="write"><span>To write</span>What this prototype can't do: sun on the case reads warm, one sensor is one spot, the DHT22 is a low-cost sensor and not calibrated, the airport is a single official station, the gloomy-weather test.</aside>
+<div class="solo"><aside class="write"><span>To write</span>What this prototype can't do: sun on the case reads warm, one sensor is one spot, the DHT22 is a low-cost sensor and not calibrated, the airport is a single official station, the gloomy-weather test.</aside></div>
 </div></section>
 <section id="reflection"><div class="wrap"><h2>Reflection</h2>
-<h3>A setback</h3>
-<aside class="write"><span>To write</span>One setback and how you overcame it. 300+ words across this section.</aside>
-<h3>A triumph</h3>
-<aside class="write"><span>To write</span>One triumph and why it felt like one.</aside>
+<div class="solo"><h3>A setback</h3><aside class="write"><span>To write</span>One setback and how you overcame it. 300+ words across this section.</aside></div>
+<div class="solo"><h3>A triumph</h3><aside class="write"><span>To write</span>One triumph and why it felt like one.</aside></div>
 </div></section>
 <section id="sources-ai-use"><div class="wrap"><h2>Sources &amp; AI use</h2>
-<aside class="write"><span>To write</span>Your citations (readings, discussion posts, the NWS API, the Sony protocol sources: github.com/gkoh/furble and github.com/coral/freemote).</aside>
-<aside class="write"><span>To write</span>AI disclosure: what AI helped with (firmware code, CAD, the website layout) and what was yours (the idea, design decisions, testing, all of the writing).</aside>
+<div class="solo"><aside class="write"><span>To write</span>Your citations (readings, discussion posts, the NWS API, the Sony protocol sources: github.com/gkoh/furble and github.com/coral/freemote).</aside>
+<aside class="write"><span>To write</span>AI disclosure: what AI helped with (firmware code, CAD, the website layout) and what was yours (the idea, design decisions, testing, all of the writing).</aside></div>
 </div></section>
 </main>
 

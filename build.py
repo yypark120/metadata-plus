@@ -75,28 +75,47 @@ IMG = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$')
 
 
 def convert(md):
+    """Markdown-ish -> HTML. Each section is split into blocks at subheadings; in a block,
+    text goes in the left column and photos/clips in the right (stacked on phones)."""
     md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
     lines = md.split("\n")
     out, sections, para, lst = [], [], [], None
     counts = {}
     cur = None
+    txt, med, head = [], [], None      # current block: text column, media column, its heading
+    in_figs = False
 
     def words(t):
         if cur is not None:
             counts[cur] = counts.get(cur, 0) + len(re.findall(r"[A-Za-z0-9'’]+", t))
 
+    def put(h, media=False):
+        (med if (media or in_figs) else txt).append(h)
+
     def flush():
         nonlocal para, lst
         if para:
-            t = " ".join(para)
-            words(t)
-            out.append(f"<p>{inline(t)}</p>")
-            para = []
+            t = " ".join(para); words(t)
+            put(f"<p>{inline(t)}</p>"); para = []
         if lst:
             tag, items = lst
             for it in items: words(it)
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>")
+            put(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>")
             lst = None
+
+    def end_block():
+        nonlocal txt, med, head
+        flush()
+        if txt and med:
+            out.append('<div class="row"><div class="txt">' + (head or "") + "\n".join(txt) +
+                       '</div><div class="media">' + "\n".join(med) + "</div></div>")
+        elif txt:
+            out.append('<div class="solo">' + (head or "") + "\n".join(txt) + "</div>")
+        elif med:
+            out.append((head or "") + '<div class="media-full">' + "\n".join(med) + "</div>")
+        elif head:
+            out.append(head)
+        txt, med, head = [], [], None
 
     open_section = False
     for raw in lines:
@@ -104,8 +123,8 @@ def convert(md):
         if not line.strip():
             flush(); continue
         m = re.match(r"^(#{1,3})\s+(.*)$", line)
-        if m:
-            flush()
+        if m and not in_figs:
+            end_block()
             lvl, title = len(m.group(1)), m.group(2).strip()
             if lvl == 1:
                 if open_section: out.append("</div></section>")
@@ -115,24 +134,24 @@ def convert(md):
                 out.append(f'<section id="{slug(title)}"><div class="wrap"><h2>{inline(title)}</h2>')
                 open_section = True
             else:
-                out.append(f"<h{lvl+1}>{inline(title)}</h{lvl+1}>")
+                head = f"<h{lvl+1}>{inline(title)}</h{lvl+1}>"
             continue
         if line.startswith("::: "):
             flush(); kind = line[4:].strip()
-            out.append(f'<div class="figs {html.escape(kind)}">'); continue
+            med.append(f'<div class="figs {html.escape(kind)}">'); in_figs = True; continue
         if line.strip() == ":::":
-            flush(); out.append("</div>"); continue
+            flush(); med.append("</div>"); in_figs = False; continue
         m = IMG.match(line.strip())
         if m:
-            flush(); out.append(figure(m.group(1), m.group(2), m.group(3) or "")); continue
+            flush(); put(figure(m.group(1), m.group(2), m.group(3) or ""), media=True); continue
         if line.startswith("> WRITE:"):
             flush()
-            out.append(f'<aside class="write"><span>To write</span>{inline(line[8:].strip())}</aside>'); continue
+            put(f'<aside class="write"><span>To write</span>{inline(line[8:].strip())}</aside>'); continue
         if line.startswith("> "):
             flush(); t = line[2:]; words(t)
-            out.append(f"<blockquote>{inline(t)}</blockquote>"); continue
+            put(f"<blockquote>{inline(t)}</blockquote>"); continue
         if line.lstrip().startswith("<"):
-            flush(); out.append(line); continue
+            flush(); put(line); continue
         m = re.match(r"^\s*(-|\d+\.)\s+(.*)$", line)
         if m:
             if para: flush()
@@ -143,7 +162,7 @@ def convert(md):
         if lst and raw.startswith("  "):
             lst[1][-1] += " " + line.strip(); continue
         para.append(line.strip())
-    flush()
+    end_block()
     if open_section: out.append("</div></section>")
     return "\n".join(out), sections, counts
 
