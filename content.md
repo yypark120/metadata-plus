@@ -71,8 +71,7 @@ HOW TO EDIT
 ::: grid
 ![Three test feet for the camera's hot shoe](assets/renders/foot_test_render.png "Test feet at 18.0, 18.2 and 18.4 mm to find the hot-shoe fit.")
 ![Printed test feet](assets/photos/test_feet.jpg "The printed test feet.")
-![Fit ring checking the board's mounting holes](assets/photos/fit_ring.jpg "A 12-minute fit ring to check the board's hole spacing before the full print.")
-![Draft case with blocked vents](assets/photos/draft_case.jpg "Draft case: the vent slots printed shut.")
+![Earlier draft case with shorter sensor pod](assets/photos/draft_case.jpg "Earlier draft: the sensor pod was too short for the DHT22 to lie flat.")
 ![Earlier case render with the sensor on its edge](assets/renders/v2_case_render.png "v2: the sensor stood on its edge in a narrow pod.")
 ![Cross-section of the v3 sensor pod](assets/renders/04_section_sensor_pod.png "v3: the pod widened so the sensor lies flat, held off the warm case wall.")
 ![Six grille caps with different crush-rib sizes](assets/renders/05_cap_fit_variants.png "Six cap variants printed at once to tune the press fit. Cap 1 (0.25 mm ribs) fit.")
