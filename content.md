@@ -65,7 +65,7 @@ metadata+ is for photographers, students, and community members investigating lo
 
 # Building it
 
-> WRITE: The design process from sketch to final: measuring the board, test prints, the fit ring, the case, the firmware, then the added features (surface tags, camera link). This is the Problem-Based Project section: cover problem, design, iterations and troubleshooting. 300+ words across this section and "The problem".
+> WRITE: The design process from sketch to final: measuring the board, test prints, the case, the firmware, then the added features (surface tags, camera link). This is the Problem-Based Project section: cover problem, design, iterations and troubleshooting. 300+ words across this section and "The problem".
 
 ## From idea to plan
 
