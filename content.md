@@ -18,15 +18,26 @@ HOW TO EDIT
 
 # The problem
 
-> WRITE: The environmental justice issue: why the official temperature (one station at the airport) can understate heat where people actually live and work: pavement, few trees, bus stops. Draw on your discussion posts and readings (cite them in Sources). Who is affected, and why it matters.
+Environmental conditions, and access to resources like trees, shade, and cooling, are not distributed equally. Lower-income communities and communities of color often experience greater urban heat exposure, and renters may have little control over improvements to their housing or surroundings. That makes heat an environmental-justice issue: exposure, and the ability to reduce it, are shaped by planning, investment, and access to resources, not just individual choices.
 
-> WRITE: The question you set out to answer, and why a photographer's tool: photos are how these stories get told, but they rarely carry the data.
+Earlier this semester I looked at two cases with the same pattern. In Leamington, Ontario, commercial greenhouse lighting brightened the night for nearby residents and produced skyglow visible as far away as Detroit, whose residents fall outside the jurisdictions that regulate it. In Northeast Queens, the FAA moved LaGuardia flights away from the U.S. Open and over Bayside, Flushing, and Whitestone, then kept the route year-round; residents absorbed the noise while the FAA kept control of the decision. In both cases, the people who carry the burden are not the people who decide. Leamington also showed me that "environment" includes things like darkness and the night sky, not only land, air, and water.
+
+> WRITE: The bridge to heat: why one official station at the airport (KARB) can understate heat where people actually live and work (pavement, bus stops, few trees), and who carries that burden vs. who decides. Cite any urban-heat readings in Sources.
+
+metadata+ combines my interest in photography with environmental justice. I believe every photo tells a story, and this project takes on the challenge of connecting what people can see and photograph with measured information about these inequalities.
+
+> WRITE: The specific question metadata+ asks (one or two sentences).
 
 ![Week 10 concept sketch](assets/photos/week10_sketch.jpg "First sketch of the idea (Week 10).")
 
 # The device
 
-> WRITE: What it is and how someone uses it in the field: mount it, shoot, tag the surface, compare to the airport. Who it's for.
+metadata+ is for photographers, students, and community members investigating local environmental conditions. It attaches to the accessory shoe of my Sony a6400 and runs from a separate USB power bank.
+
+1. Slide the case onto the camera's hot shoe and power it on.
+2. Take a photo. Over Bluetooth, the camera tells the device a picture was taken, and it saves a mark: local temperature, humidity, time, and the airport's official reading.
+3. Tap a surface tag: PAVED, GRASS, SHADE or OTHER.
+4. Read the difference from the airport (`+x.x HERE`) on the screen, and export every mark as CSV afterward.
 
 ::: grid
 ![metadata+ mounted on a Sony a6400](assets/photos/on_camera_front.jpg "On the a6400's hot shoe.")
@@ -55,6 +66,25 @@ HOW TO EDIT
 # Building it
 
 > WRITE: The design process from sketch to final: measuring the board, test prints, the fit ring, the case, the firmware, then the added features (surface tags, camera link). This is the Problem-Based Project section: cover problem, design, iterations and troubleshooting. 300+ words across this section and "The problem".
+
+## From idea to plan
+
+My first concept (Working Session #1, Oct 28) was a portable environmental-learning "creature" for elementary-age kids, with three illuminated eyes for UV, particulate pollution, and temperature/humidity. Each eye would change color to show a measurement band, a small display would show specific readings, and flexible tripod legs would let it clip to a backpack, stand on a surface, or fold into a handheld grip. The goal was a hands-on way for children to investigate their surroundings together and ask who makes environmental decisions. I planned to fully prototype one channel first.
+
+By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity channel and moved it onto my camera: a camera-mounted environmental-justice companion with its own GPS, a temperature/humidity sensor, and a small display showing live readings next to researched context for four to six local locations. The final build kept that idea but changed most of the parts:
+
+<table>
+<tr><th></th><th>Planned (Nov 11)</th><th>Built (Dec)</th></tr>
+<tr><th>Board</th><td>Adafruit ESP32 Feather V2</td><td>ESP32-2432S028R (CYD) with built-in 2.8" touchscreen</td></tr>
+<tr><th>Screen and input</th><td>1.3" OLED and a push button</td><td>Touchscreen: tap to switch screens, hold to mark</td></tr>
+<tr><th>Sensor</th><td>SHT40</td><td>DHT22</td></tr>
+<tr><th>Location</th><td>GPS module, 4–6 researched locations</td><td>No GPS; surface tags and a live comparison with the KARB airport station</td></tr>
+<tr><th>Camera</th><td>No electronic connection</td><td>Bluetooth link: every photo saves a mark</td></tr>
+<tr><th>Wiring</th><td>STEMMA QT cables, perfboard, soldering</td><td>Sensor plugged into the board's CN1 port, no soldering</td></tr>
+<tr><th>Mount</th><td>Locking camera-shoe adapter, screws</td><td>Printed 18.2 mm foot, screwless snap-fit case</td></tr>
+</table>
+
+> WRITE: Why you made these changes (e.g., why GPS was dropped for the airport comparison, why the CYD over the Feather + OLED).
 
 ## The enclosure
 
@@ -203,7 +233,9 @@ While I was completing Lab 4, I learned about how pitch frequency is determined 
 
 # Limitations
 
-> WRITE: What this prototype can't do: sun on the case reads warm, one sensor is one spot, the DHT22 is a low-cost sensor and not calibrated, the airport is a single official station, the gloomy-weather test.
+metadata+ supports observation and inquiry. It can't say whether a place is safe or prove that injustice has occurred.
+
+> WRITE: What this prototype can't do: sun on the case reads warm, one sensor is one spot, the DHT22 is a low-cost sensor and not calibrated, the airport is a single official station, and the field test was one cold night (about 5 minutes, no sun).
 
 # Reflection
 
@@ -223,7 +255,7 @@ While I was completing Lab 4, I learned about how pitch frequency is determined 
 
 - My discussion post, “Environmental Justice: Light” (SI 436, Oct 7, 2026), on greenhouse light pollution in Leamington, Ontario. Sources: CBC News Windsor, [light pollution heading to court](https://www.cbc.ca/news/canada/windsor/light-pollution-heading-to-court-1.6295365) and [Leamington and Kingsville greenhouse lighting bylaws](https://www.cbc.ca/news/canada/windsor/leamington-greenhouse-lights-kingsville-bylaws-grow-space-9.7212976).
 - My discussion post, “Environmental Justice: Sound” (SI 436, Oct 14, 2026), on the LaGuardia “Tennis Climb” flight route over Northeast Queens. Source: [City & State New York, September 2020](https://www.cityandstateny.com/policy/2020/09/the-us-opens-legacy-in-northeast-queens-airplane-noise/175631/).
-- My Final Project Working Session posts #2 (issue, solution, sketch and materials) and #3 (timeline), SI 436, November 2026.
+- My Final Project Working Session posts #1 (first concept, Oct 28), #2 (issue, solution, sketch and materials, Nov 11) and #3 (timeline, Nov 11), SI 436, 2026.
 - SparkFun Inventor's Kit circuits 1A–4C, Labs 3–6, SI 436.
 
 > WRITE: Add any readings you cite in “The problem” (urban heat, tree cover, who is exposed).
@@ -249,6 +281,7 @@ What AI helped with:
 - **Firmware.** Claude wrote most of the C++ for the device: the touch screens, sensor readings, the weather lookup, saving marks to flash, and the Bluetooth camera link. I flashed every version to the board, tested it, and reported what broke.
 - **Debugging.** Claude helped trace problems from my test results and error output, such as the blank screen (wrong display driver) and the crash after Bluetooth was added (low memory, fixed by switching to NimBLE).
 - **CAD and printing.** Claude wrote the parametric OpenSCAD model from my caliper measurements and set up the print files. I printed every part, checked the fit and decided what to change for the next version.
+- **Adapting my discussion posts.** At my request, Claude pulled passages from my own Canvas discussion posts (Environmental Justice: Light and Sound; Final Project Working Sessions #1–#3) into the problem, device, building and limitations sections and lightly reworded them to fit (tense, transitions, condensing). The ideas and analysis come from those posts.
 - **This website.** Claude built the site's layout and code, processed my photos and lab videos (cropping, compressing, removing location data), and wrote this Sources and AI use section, which is reference material rather than reflection.
 
 What was mine:
@@ -256,4 +289,4 @@ What was mine:
 - The idea: a photographer's tool that puts local heat data next to every photo, and the environmental justice question behind it.
 - The design decisions, measurements, printing, assembly and field testing.
 - All the photos and lab videos.
-- All of the writing in the problem, building, field test, making skills, limitations and reflection sections. AI did not draft any of it.
+- All of the writing in the problem, building, field test, making skills, limitations and reflection sections. Apart from the adapted discussion-post passages above, AI did not draft any of it.
