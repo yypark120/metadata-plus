@@ -89,8 +89,10 @@ HOW TO EDIT
 > WRITE: Where and when you tested, and what you found. Compare surfaces (PAVED / GRASS / SHADE / OTHER) and the gap from the airport. Note the weather.
 
 ::: grid
-![A field photo](assets/photos/field_photo_1.jpg "A photo from the field test.")
-![The device's screen at the moment of that photo](assets/photos/field_mark_1.jpg "The mark the device saved for that photo.")
+![Field photo 1: pavement outside a building](assets/photos/field_photo_1.jpg "Mark #041 (21:28 EST, PAVED): 36.5 °F, 66% RH (+9.9 °F vs. KARB 26.6 °F).")
+![The device's screen at the moment of that photo](assets/photos/field_mark_1.jpg "Device screen during Mark #041 showing 36.5 °F, AIRPORT 27 °F, +9.9 HERE, and the matching camera frame.")
+![Field photo 2: grass lawn](assets/photos/field_photo_2_grass.jpg "Mark #044 (21:31 EST, GRASS): 35.6 °F, 68% RH (+9.0 °F vs. KARB 26.6 °F).")
+![Field photo 3: shaded walkway](assets/photos/field_photo_3_shade.jpg "Mark #047 (21:33 EST, SHADE): 35.2 °F, 68% RH (+8.6 °F vs. KARB 26.6 °F).")
 :::
 
 ![Chart of field readings by surface](assets/photos/field_chart.png "Field readings by surface compared with the airport station.")
