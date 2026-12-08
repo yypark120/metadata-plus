@@ -105,7 +105,11 @@ HOW TO EDIT
 
 ## Paper prototyping (Lab 1)
 
-> WRITE: "Just Plant", the plant-care app you prototyped on paper. One or two sentences on a design decision you made, and how low-fidelity prototyping showed up later (sketching the metadata+ screens and case before building).
+I designed “Just Plant” to be a simplified plant-tracking app for a user who owns approximately fifteen houseplants and has trouble keeping track of all related care tasks. I chose the name “Just Plant” because I wanted the app to feel straightforward. The user should be able to open it, see what needs to be done, and take care of it without having to overthink the process.
+
+Before sketching any screens, I surveyed the user so the app would be based on their actual needs rather than my assumptions. The user explained that every plant has different light, water, and location needs, but these details usually stay the same after a plant is added. The user also preferred a to-do-list style system where tasks can be marked off. That feedback ruled out a gallery or shelf-style layout as the main screen, since those layouts would focus more on browsing plants than completing tasks. For the overall interface, I prioritized readability and simplicity: since the user uses reading glasses, I used large headings, clear task rows, basic icons, and limited information on each screen.
+
+> WRITE: Add 1–2 sentences on how low-fidelity prototyping showed up later (sketching the metadata+ screens and case before building).
 
 ![The full Just Plant paper prototype: Today, All Plants, Trips, Profile and Plant Info screens](assets/photos/lab1_overview.jpg "The full set of screens laid out.")
 
@@ -118,7 +122,16 @@ HOW TO EDIT
 
 ## Breaker Space (Lab 2)
 
-> WRITE: What you took apart (an iClicker remote), the components you identified and what each does. How knowing what's on a board helped later (reading the CYD board, its connectors and its sensor port).
+From my iClicker remote teardown:
+
+- **Integrated circuit (U6):** An integrated circuit, or IC, is a whole circuit shrunk onto a tiny piece of semiconductor and sealed in a plastic case. ICs are usually the “brain” of a device. This one is likely the microcontroller, which reads the button presses and controls the rest of the remote.
+- **Surface-mount resistor (R59):** A resistor limits the flow of current in a circuit by turning some of the electrical energy into heat. This one is a tiny surface-mount type with a printed number code for its resistance value.
+- **Surface-mount capacitor (C11/C16):** A capacitor temporarily stores electric charge and releases it when another part of the circuit needs power. This helps keep the electricity steady for the chips.
+- **Transistor (Q1):** A transistor works as a tiny electronic switch or amplifier. A small current at one pin controls a larger current through the other two pins. In this remote it may switch other parts on and off.
+- **Light-Emitting Diode (LED, D6):** A diode lets current flow in only one direction. An LED is a diode that gives off light when current passes through it. The LEDs near the buttons probably show the status of the remote or which answer was chosen.
+- **Tactile push-button switch (S1):** A switch opens or closes a circuit to control whether current flows. Each of these sits under a rubber button. When you press the button, the circuit closes and tells the chip which answer you picked.
+
+> WRITE: Add 1–2 sentences on how knowing what’s on a board helped later (reading the CYD board, its connectors and its sensor port).
 
 ::: tiles
 ![Integrated circuit circled on the iClicker board](assets/photos/lab2_ic_zoom.jpg "Integrated circuit (U6)")
@@ -133,7 +146,9 @@ HOW TO EDIT
 
 ### Light (Lab 3)
 
-> WRITE: Circuits 1A–1D: LEDs, a potentiometer and a photoresistor. Your Lab 3 reflection said the hardest project was also the most rewarding: which one, and why.
+The most difficult part of this assignment was making sure that each wire was connected to the proper end between component, breadboard, and redboard. One wire or component out of place means that the circuit does not close properly, and your project will not work. This difficulty became increasingly apparent as I moved from 1A to 1D, with 1D having the most components and specificity in connections. It is also important to note polarity for each component (as well as which components are not polarized) so that you are connecting power and ground properly. This assignment shows how innovation and wiring scales exponentially with increased complexity on a project; even at the still-simple scale the class is currently at, there are already multiple interactions between different components that need to be properly wired and accounted for.
+
+While the most difficult part for my work on this assignment came in the increasing complexity of wiring, I found that the most rewarding part came with project 1D; the most complex in terms of components interacting with one another (potentiometer, photoresistor, LED). Each project offered an opportunity to test how different components work individually, and putting them together to build an RGB nightlight that allows different colors to be selected using the potentiometer, and for light detection using the photoresistor, felt rewarding given that this was my first experience with actual circuitry. Watching everything work together to create a simultaneous machine is rewarding in itself, and I am looking forward to building further and eventually having a creation of my own at the end of the course.
 
 ::: reel
 ![Circuit 1A: blinking LED](assets/video/lab3_1a_blink.mp4 "1A: Blink an LED.")
