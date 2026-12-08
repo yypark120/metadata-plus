@@ -239,6 +239,8 @@ metadata+ supports observation and inquiry. It can't say whether a place is safe
 
 # Reflection
 
+> WRITE: Opening: how you grew over the semester, from your first circuit to building your own device. The rubric asks you to persuade a future employer that you persist and learn from experience.
+
 ## A setback
 
 > WRITE: One setback and how you overcame it. 300+ words across this section.
