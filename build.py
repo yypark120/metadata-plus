@@ -18,6 +18,7 @@ What you can write in content.md
 
 The build prints a word count per section (writing slots and captions don't count).
 """
+import hashlib
 import html, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -209,7 +210,8 @@ def main():
                 .replace("{{HERO}}", figure(meta.get("hero_alt", ""), hero_img, "") if hero_img else "")
                 .replace("{{NAV}}", nav)
                 .replace("{{BODY}}", body)
-                .replace("{{YEAR}}", str(datetime.date.today().year)))
+                .replace("{{YEAR}}", str(datetime.date.today().year))
+                .replace("{{CSSV}}", hashlib.md5(open(os.path.join(ROOT, "style.css"), "rb").read()).hexdigest()[:8]))
     open(OUT, "w", encoding="utf-8").write(page)
 
     print("Built index.html\n\nWords per section (300+ needed for the graded ones):")
