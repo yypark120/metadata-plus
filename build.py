@@ -24,6 +24,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "content.md")
 OUT = os.path.join(ROOT, "index.html")
 TPL = os.path.join(ROOT, "template.html")
+if "--alt" in sys.argv:   # alternative look for comparison: same content, different template + stylesheet
+    TPL = os.path.join(ROOT, "template_alt.html")
+    OUT = os.path.join(ROOT, "alt.html")
 
 
 def slug(s):

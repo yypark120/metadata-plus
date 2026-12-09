@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="{{AUTHOR}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="assets/renders/01_hero_screen_side.png">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style_alt.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">metadata+</a>
+    <nav aria-label="Sections">{{NAV}}</nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-text">
+        <h1>metadata+</h1>
+        {{TAGLINE}}
+        <p class="context">{{CONTEXT}}</p>
+      </div>
+      <div class="hero-img">{{HERO}}</div>
+    </div>
+  </section>
+
+{{BODY}}
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="mono">metadata+</span> &middot; {{AUTHOR}} &middot; {{YEAR}}</p>
+  </div>
+</footer>
+<script>
+// Highlight the section you're reading in the top bar (orange). Page works fine without it.
+(() => {
+  const nav = document.querySelector('.bar nav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  const links = new Map([...nav.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  let current = null;
+  const set = id => {
+    if (id === current) return;
+    current = id;
+    links.forEach((a, key) => a.setAttribute('aria-current', key === id ? 'true' : 'false'));
+    const a = links.get(id);
+    if (a) nav.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });   // keep it visible on narrow screens
+  };
+  // a section counts as "current" once it crosses a line ~35% down the screen
+  const io = new IntersectionObserver(entries => {
+    const visible = sections.filter(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= window.innerHeight * 0.35 && r.bottom > window.innerHeight * 0.35;
+    });
+    set(visible.length ? visible[0].id : null);
+  }, { rootMargin: '-35% 0px -64% 0px' });
+  sections.forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>
