@@ -64,8 +64,11 @@ def figure(alt, src, cap):
         poster = f"assets/photos/{stem}.jpg"
         p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
         mute = "" if has_audio(os.path.join(ROOT, src)) else " muted"   # clips with sound keep it
+        vtt = f"assets/captions/{stem}.vtt"   # sound clips get a caption track describing the audio
+        track = (f'<track kind="captions" src="{vtt}" srclang="en" label="English (sound description)">'
+                 if os.path.exists(os.path.join(ROOT, vtt)) else "")
         return (f'<figure class="clip"><video src="{html.escape(src)}"{p_attr} controls{mute} playsinline '
-                f'preload="none" aria-label="{alt_e}"></video>{cap_html}</figure>')
+                f'preload="none" aria-label="{alt_e}">{track}</video>{cap_html}</figure>')
     if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
         return f'<figure><img src="{html.escape(src)}" alt="{alt_e}" loading="lazy" decoding="async">{cap_html}</figure>'
     missing.append(src)
@@ -121,10 +124,12 @@ def convert(md):
         flush()
         txt = boxed(txt)
         if txt and med:
-            out.append('<div class="row"><div class="txt">' + (head or "") + "\n".join(txt) +
+            cls = "row stack" if any('figs plan' in m for m in med) else "row"
+            out.append(f'<div class="{cls}"><div class="txt">' + (head or "") + "\n".join(txt) +
                        '</div><div class="media">' + "\n".join(med) + "</div></div>")
         elif txt:
-            out.append('<div class="solo">' + (head or "") + "\n".join(txt) + "</div>")
+            words = len(re.sub(r"<[^>]+>", " ", "\n".join(txt)).split())
+            out.append(f'<div class="solo{" long" if words > 150 else ""}">' + (head or "") + "\n".join(txt) + "</div>")
         elif med:
             out.append((head or "") + '<div class="media-full">' + "\n".join(med) + "</div>")
         elif head:
@@ -201,7 +206,7 @@ def main():
                 k, v = l.split(":", 1); meta[k.strip()] = v.strip()
         md = md[fm.end():]
     body, sections, counts = convert(md)
-    nav = "".join(f'<a href="#{s}">{html.escape(t)}</a>' for s, t in sections if t.lower() not in ("sources & ai use",))
+    nav = "".join(f'<a href="#{s}">{html.escape(t)}</a>' for s, t in sections)
     tagline = meta.get("tagline", "")
     tag_html = (f'<p class="lede">{inline(tagline)}</p>' if tagline and not tagline.startswith("WRITE")
                 else f'<aside class="write"><span>To write</span>{inline(tagline[6:].strip() if tagline.startswith("WRITE") else "One sentence: what metadata+ is and who it is for.")}</aside>')
