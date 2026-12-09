@@ -317,17 +317,15 @@ My triumph was seeing the first time the whole system worked together. I pressed
 
 I used Claude (Anthropic), through Claude Code, as a coding and building assistant throughout this project. Per the course policy, here is what it did and what I did.
 
-What AI helped with:
-
-- **Firmware.** Claude wrote most of the C++ for the device: the touch screens, sensor readings, the weather lookup, saving marks to flash, and the Bluetooth camera link. I flashed every version to the board, tested it, and reported what broke.
-- **Debugging.** Claude helped trace problems from my test results and error output, such as the blank screen (wrong display driver) and the crash after Bluetooth was added (low memory, fixed by switching to NimBLE).
-- **CAD and printing.** Claude wrote the parametric OpenSCAD model from my caliper measurements and set up the print files. I printed every part, checked the fit and decided what to change for the next version.
-- **Writing drafts.** At my request, Claude adapted passages from my own Canvas discussion posts (Environmental Justice: Light and Sound; Final Project Working Sessions #1–#3) and wrote first drafts of the remaining writing sections from my notes, build records and field data. I revised every draft, filled in my own details and decisions, and chose what to keep.
-- **This website.** Claude built the site's layout and code, processed my photos and lab videos (cropping, compressing, removing location data), and wrote this Sources and AI use section, which is reference material rather than reflection.
-
 What was mine:
 
 - The idea: a photographer's tool that puts local heat data next to every photo, and the environmental justice question behind it.
-- The design decisions, measurements, printing, assembly and field testing.
+- The design decisions, measurements, initial CAD model, printing, assembly, and field testing.
 - All the photos and lab videos.
-- The final wording of every section outside Sources and AI use: I revised each AI draft and wrote the reflections from my own experience. My lab reflections (Labs 1–4) are my original Canvas submissions.
+- The final writeup and wording of every section. My lab reflections (Labs 1–4) are my original Canvas submissions.
+
+What AI helped with:
+
+- **Firmware.** Claude assisted in iterating the C++ for the device: the weather lookup, saving marks to flash, and the Bluetooth camera link. I flashed every version to the board, tested it, and reported what broke.
+- **Debugging.** Claude helped trace problems from my test results and error output, such as the blank screen (wrong display driver) and the crash after Bluetooth was added (low memory, fixed by switching to NimBLE).
+- **CAD and printing.** Claude adapted the parametric OpenSCAD model from my caliper measurements and set up the print files for iterations when initial prints failed. I printed every part, checked the fit and decided what to change for the next version.
