@@ -22,11 +22,11 @@ Environmental conditions and access to resources like shade, cooling, and trees 
 
 Earlier this semester I looked at two cases with the same pattern. In Leamington, Ontario, commercial greenhouse lighting brightened the night for nearby residents and produced skyglow visible as far away as Detroit, whose residents fall outside the jurisdictions that regulate it. In Northeast Queens, the FAA moved LaGuardia flights away from the U.S. Open and over Bayside, Flushing, and Whitestone, then kept the route year-round; residents absorbed the noise while the FAA kept control of the decision. In both cases, the people who carry the burden are not the people who decide. Leamington also showed me that "environment" includes things like darkness and the night sky, not only land, air, and water.
 
-Heat follows a similar pattern to the cases above. Ann Arbor’s official temperature comes from one NWS station at the municipal airport (KARB), south of downtown and surrounded by open land. That average will typically be reported in forecasts and weather apps, but doesn’t actively represent the bus stops, sidewalks, and buildings that people work and walk by every day. The people who feel that difference most, like people who walk or take the bus, outdoor workers, and renters who can't add shade or cooling, usually aren't the ones deciding where stations go or which streets get trees. If the official data doesn't show the gap, it's easy to act as if the gap isn't there, which is why real-time data matters.
+Heat follows a similar pattern to the cases above. Ann Arbor’s official temperature comes from one NWS station at the municipal airport (KARB), south of downtown and surrounded by open land. That average is what forecasts and weather apps usually report, but it doesn’t represent the bus stops, sidewalks, and buildings that people work and walk by every day. The people who feel that difference most, like people who walk or take the bus, outdoor workers, and renters who can't add shade or cooling, usually aren't the ones deciding where stations go or which streets get trees. If the official data doesn't show the gap, it's easy to act as if the gap isn't there. Real-time readings taken where people actually are can show it.
 
-metadata+ combines my interest in photography with environmental justice. I believe every photo tells a story, and this project takes on the challenge of connecting what people can see and photograph with measured information about these inequalities.
+metadata+ combines my interest in photography with environmental justice. I believe every photo tells a story, and this project tries to connect what people can see and photograph with measured information about these inequalities.
 
-The question that metadata+ asks is: how different is the temperature in real-time measurements compared to the official average, and is that measurable without having to stop and set up a separate device?
+metadata+ asks two questions: how different is the real-time temperature from the official average, and can you measure that difference without stopping to set up a separate device?
 
 
 # The device | Problem-Based Project
@@ -64,7 +64,7 @@ metadata+ is for photographers, students, and community members investigating lo
 
 # Building it | Problem-Based Project
 
-I started with a paper sketch in Week 10, then measured the board with digital calipers: hole spacing, component heights, and screen dimensions. Those numbers went straight into the OpenSCAD model, paired with proper knowledge of port layout and connectivity. Before printing a whole case, I printed small test pieces: a ring to check the board's outline and three camera feet at 18.0, 18.2 and 18.4 mm to find the one that fit the a6400's hot shoe. The 18.2 mm foot fit, and every version after used it.
+I started with a paper sketch in Week 10, then measured the board with digital calipers: hole spacing, component heights, and screen dimensions. Those numbers went straight into the OpenSCAD model, along with where the board's ports and connectors sit. Before printing a whole case, I printed small test pieces: a ring to check the board's outline and three camera feet at 18.0, 18.2 and 18.4 mm to find the one that fit the a6400's hot shoe. The 18.2 mm foot fit, and every version after used it.
 
 Next, I got the electronics working outside any case, one piece at a time: the screen, then the DHT22 sensor, then the WiFi connection to the weather service, then saving readings to memory. Once the basic device worked, I added the two features that make it a field tool instead of a thermometer: surface tags, so each reading records what I'm standing on, and a Bluetooth link to the camera, so pressing the shutter saves a reading automatically. The case went through three versions before the final print in PLA Tough+.
 
@@ -76,7 +76,7 @@ Next, I got the electronics working outside any case, one piece at a time: the s
 
 My first concept (Working Session #1, Oct 28) was a portable environmental-learning "creature" for elementary-age kids, with three illuminated eyes for UV, particulate pollution, and temperature/humidity. Each eye would change color to show a measurement band, a small display would show specific readings, and flexible tripod legs would let it clip to a backpack, stand on a surface, or fold into a handheld grip. The goal was a hands-on way for children to investigate their surroundings together and ask who makes environmental decisions. I planned to fully prototype one channel first.
 
-By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity channel and moved it onto my interest of photography and cameras: a camera-mounted environmental-justice companion with its own GPS, a temperature/humidity sensor, and a small display showing live readings next to researched context for four to six local locations. The final build kept that idea but changed most of the parts:
+By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity channel and moved it toward my interest in photography: a camera-mounted environmental-justice companion with its own GPS, a temperature/humidity sensor, and a small display showing live readings next to researched context for four to six local locations. The final build kept that idea but changed most of the parts:
 
 ::: plan
 <table>
@@ -91,13 +91,13 @@ By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity ch
 </table>
 :::
 
-Most of the changes came from simplifying. The CYD board has the screen, touch input, WiFi and Bluetooth built in, so one part replaced the Feather, the OLED, the button and most of the cables, and I didn't need to solder anything. I dropped GPS and the preloaded location cards because photo metadata would already display that, so it would be a redundant measurement. Comparing the airport in real time turned out to be the stronger idea: instead of showing what I had already read about a place, the device shows the gap as it happens, wherever the user is. The camera link wasn't in the original plan at all, but it meant every photo got a reading without an extra step.
+Most of the changes came from simplifying. The CYD board has the screen, touch input, WiFi and Bluetooth built in, so one part replaced the Feather, the OLED, the button and most of the cables, and I didn't need to solder anything. I dropped GPS and the preloaded location cards because each photo's metadata already records that, so a second measurement would be redundant. Comparing the airport in real time turned out to be the stronger idea: instead of showing what I had already read about a place, the device shows the gap as it happens, wherever the user is. The camera link wasn't in the original plan at all, but it meant every photo got a reading without an extra step.
 
 ## The enclosure
 
 ![Exploded view: shell, board, bezel, sensor and grille cap](assets/renders/03_exploded.png "Exploded view of the v3 case: shell with built-in camera foot, board, bezel, sensor and snap-on grille cap.")
 
-I modeled the case in OpenSCAD using code-based design. Every measurement, like the board size, wall thickness, clearance between parts and foot width, is a named variable at the top of the file. When a test print came out too tight or too loose, I changed one number and every part that depended on it updated, so the shell, bezel and cap always stayed proportionate.
+I modeled the case in OpenSCAD, where the model is written as code. Every measurement, like the board size, wall thickness, clearance between parts and foot width, is a named variable at the top of the file. When a test print came out too tight or too loose, I changed one number and every part that depended on it updated, so the shell, bezel and cap always stayed in proportion.
 
 ## Iterations
 
@@ -119,7 +119,7 @@ The first problem was a blank screen. The board powered on and the code uploaded
 
 The second was WiFi. The board kept failing to join my phone's hotspot even though the password was right. A small test sketch that only scanned and connected showed the problem was the hotspot's name: it had non-English characters, which the board couldn't handle. Renaming it to plain letters and turning on Maximize Compatibility, which keeps the hotspot on 2.4 GHz, fixed it.
 
-The hardest came when I added Bluetooth. The weather lookup worked alone and the camera link worked alone, but together the board crashed every time it tried to get the official reading. Working through the memory readouts, I found that Bluetooth left only about 44 KB of free memory, not enough for the secure connection to the weather service. Switching to a lighter Bluetooth library, NimBLE, and freeing memory held by an unused Bluetooth mode raised free memory to about 106 KB, and both features ran together.
+The hardest problem came when I added Bluetooth. The weather lookup worked alone and the camera link worked alone, but together the board crashed every time it tried to get the official reading. The memory readouts showed that Bluetooth left only about 44 KB of free memory, not enough for the secure connection to the weather service. Switching to a lighter Bluetooth library, NimBLE, and freeing memory held by an unused Bluetooth mode raised free memory to about 106 KB, and both features ran together.
 
 ![Wiring and board](assets/photos/board_wiring.jpg "The board and sensor wiring, no soldering.")
 
@@ -129,7 +129,7 @@ I tested on Monday, December 7, between 9:28 and 9:33 p.m., on a cold night on t
 
 Every reading was 8.6 to 9.9 °F warmer than the airport. The pavement by the building was warmest at 36.5 °F, the grass averaged 35.6 °F over four marks, and the shaded spot read 35.2 °F. Humidity stayed between 66 and 69 percent.
 
-The differences between surfaces were small, about 1.3 °F, which is close to the sensor's accuracy of about ±0.9 °F, so one night can't tell me much about surfaces. That makes sense: with no sun, pavement and grass weren't absorbing heat at different rates. The bigger result is the gap from the airport. Some of it likely comes from standing near a heated building and from the device's own electronics, but a difference of almost 10 degrees shows how much one official number can miss. A daytime test on a warmer day would be the next step towards clearer measurements.
+The differences between surfaces were small, about 1.3 °F, which is close to the sensor's accuracy of about ±0.9 °F, so one night can't tell me much about surfaces. With no sun, pavement and grass weren't absorbing heat at different rates, so that isn't surprising. The bigger result is the gap from the airport. Some of it likely comes from standing near a heated building and from the device's own electronics, but a difference of almost 10 degrees shows how much one official number can miss. The next step is a daytime test on a warmer day.
 
 ::: grid
 ![Field photo 1: pavement outside a building](assets/photos/field_photo_1.jpg "Mark #041 (21:28 EST, PAVED): 36.5 °F, 66% RH (+9.9 °F vs. KARB 26.6 °F).")
@@ -152,7 +152,7 @@ I designed “Just Plant” to be a simplified plant-tracking app for a user who
 
 Before sketching any screens, I surveyed the user so the app would be based on their actual needs rather than my assumptions. The user explained that every plant has different light, water, and location needs, but these details usually stay the same after a plant is added. The user also preferred a to-do-list style system where tasks can be marked off. That feedback ruled out a gallery or shelf-style layout as the main screen, since those layouts would focus more on browsing plants than completing tasks. For the overall interface, I prioritized readability and simplicity: since the user uses reading glasses, I used large headings, clear task rows, basic icons, and limited information on each screen.
 
-The same approach carried into metadata+: I sketched the screens and the case on paper in Week 10 before writing any code or printing anything, so I could catch problems while they were still cheap to fix. Then, I brainstormed on how I could make this a concrete prototype and studied the lab’s resources to see what was available for use.
+The same approach carried into metadata+: I sketched the screens and the case on paper in Week 10 before writing any code or printing anything, so I could catch problems while they were still cheap to fix. Then I worked out how to turn the sketches into a working prototype and checked which of the lab’s tools and parts I could use.
 
 ![The full Just Plant paper prototype: Today, All Plants, Trips, Profile and Plant Info screens](assets/photos/lab1_overview.jpg "The full set of screens laid out.")
 
@@ -212,7 +212,7 @@ While I was completing Lab 4, I learned about how pitch frequency is determined 
 
 ### Motion (Lab 5)
 
-Lab 5 was about sensors that cause motion and alerts. In 3A, a potentiometer turned a servo motor to match the knob's position. 3B used an ultrasonic sensor to measure distance and change an LED's color as something got closer, and 3C turned that into a motion alarm with a buzzer. All three follow the same pattern: read a value, compare it to a threshold, then act.  Similarly, metadata+ runs the same loop: read the temperature, compare it to the airport, and show the difference.
+Lab 5 was about sensors that cause motion and alerts. In 3A, a potentiometer turned a servo motor to match the knob's position. 3B used an ultrasonic sensor to measure distance and change an LED's color as something got closer, and 3C turned that into a motion alarm with a buzzer. All three follow the same pattern: read a value, compare it to a threshold, then act. metadata+ runs the same loop: read the temperature, compare it to the airport, and show the difference.
 
 ::: reel
 ![Circuit 3A: servo motor turned by a potentiometer](assets/video/lab5_3a_servo.mp4 "3A: Servo motor.")
@@ -260,19 +260,17 @@ In the field, I compared every reading against the airport to see where the gap 
 
 ### Algorithmic design
 
-The device follows one rule: shutter, save a mark, offer a surface tag, store it, export as CSV. Building the case followed a loop too: measure, print, test, adjust.
+The device follows one fixed sequence: shutter, save a mark, offer a surface tag, store it, export as CSV. Building the case followed a loop too: measure, print, test, adjust.
 
 :::
 
 # Limitations | Problem-Based Project
 
-metadata+ supports observation and inquiry. It can't say whether a place is safe or prove that injustice has occurred.
-
-There's a lot this prototype can't do yet. It measures one spot at a time, so a reading describes where I'm standing, not the whole block. The DHT22 is a low-cost sensor that isn't calibrated, and it's only accurate to about ±0.9 °F, which is close to the differences I saw between surfaces. In direct sun the case itself can warm up and read high, even with the shaded pod and slanted vents, and the board and power bank give off a little heat of their own. It also only encompasses one sensor, whereas my original blueprint had multiple sensors and inputs displayed beyond temperature and humidity. Every comparison is against one official station, so the gap is always measured from the airport. And my field test was one cold night, about five minutes long with no sun, so it doesn’t yet show how surfaces behave on a hot summer afternoon, which is when heat matters most.
+metadata+ supports observation and inquiry. It can't say whether a place is safe or prove that injustice has occurred, and the prototype has practical limits too. It measures one spot at a time, so a reading describes where I'm standing, not the whole block. The DHT22 is a low-cost sensor that isn't calibrated, and it's only accurate to about ±0.9 °F, which is close to the differences I saw between surfaces. In direct sun the case itself can warm up and read high, even with the shaded pod and slanted vents, and the board and power bank give off a little heat of their own. It also has only one sensor, while my original plan had several, covering more than temperature and humidity. Every comparison is against one official station, so the gap is always measured from the airport. And my field test was one cold night, about five minutes long with no sun, so it doesn’t yet show how surfaces behave on a hot summer afternoon, which is when heat matters most.
 
 # Critical reflection
 
-At the start of the semester, wiring my first circuits in Lab 3 felt complicated: one wire in the wrong place and nothing worked. By the end, I had designed, coded and printed a device that talks to my camera and pulls live data from the National Weather Service. The biggest change wasn't any single skill, but rather my mentality: learning to expect things to break and to work through them one piece at a time instead of getting stuck or hung up on certain steps.
+At the start of the semester, wiring my first circuits in Lab 3 felt complicated: one wire in the wrong place and nothing worked. By the end, I had designed, coded and printed a device that talks to my camera and pulls live data from the National Weather Service. The biggest change was in how I work: I learned to expect things to break and to fix them one piece at a time instead of getting stuck on a single step.
 
 ::: cols
 
@@ -280,7 +278,7 @@ At the start of the semester, wiring my first circuits in Lab 3 felt complicated
 
 My biggest setback was the sensor cap, the small vented piece that snaps over the DHT22. It looked like the simplest part of the case, but it took the longest to get right. On the early versions the cap was loose, which meant the sensor could shift and the case wasn't ready for the field. My first instinct was to adjust the cap size and reprint, but that didn't fix it.
 
-What worked was stepping back and analyzing why it was loose instead of guessing at sizes. The DHT22 is 15.5 mm wide, but the bay I had designed for it was only 15 mm. The sensor was pushing the pod walls outward, so the opening was bigger than the model said, and no cap sized to the model could grip it. I redesigned the pod in v3 so the sensor lies flat with room around it. Then, instead of printing one cap at a time and waiting about an hour between tries, I printed six caps in one batch, each with slightly different crush ribs, and marked them with dots so I could tell them apart. Cap 1, with the smallest ribs, pressed in by hand and held the sensor firmly in place, which finally made the case ready for the field.
+So I stopped guessing at sizes and worked out why it was loose. The DHT22 is 15.5 mm wide, but the bay I had designed for it was only 15 mm. The sensor was pushing the pod walls outward, so the opening was bigger than the model said, and no cap sized to the model could grip it. I redesigned the pod in v3 so the sensor lies flat with room around it. Then, instead of printing one cap at a time and waiting about an hour between tries, I printed six caps in one batch, each with slightly different crush ribs, and marked them with dots so I could tell them apart. Cap 1, with the smallest ribs, pressed in by hand and held the sensor firmly in place, which finally made the case ready for the field.
 
 This taught me two things I'll bring to any job: when a fix doesn't work, find the cause before trying another fix, and when testing takes time, test several options at once so one round of waiting gives a real answer.
 

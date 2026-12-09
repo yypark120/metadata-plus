@@ -90,7 +90,7 @@ li::marker { color: var(--ink-3); }
 /* text-only blocks: short ones keep a readable width, long ones flow in two columns */
 .solo { max-width: var(--read); margin: 0 0 26px; }
 .solo.long { max-width: none; columns: 2; column-gap: 44px; }
-.solo.long p, .solo.long li { break-inside: avoid; }
+.solo.long li { break-inside: avoid; }
 .solo.long h3, .solo.long h4 { break-after: avoid; }
 .solo:last-child { margin-bottom: 0; }
 
@@ -102,7 +102,6 @@ li::marker { color: var(--ink-3); }
 .row.stack { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .row.stack .txt { columns: 2; column-gap: 44px; }
 .row.stack .txt > h3, .row.stack .txt > h4 { column-span: all; }
-.row.stack .txt p { break-inside: avoid; }
 
 /* tables */
 table { border-collapse: collapse; width: 100%; margin: 4px 0 0; font: 400 0.88rem/1.45 var(--sans); }
