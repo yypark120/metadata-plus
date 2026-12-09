@@ -195,3 +195,47 @@ footer p { color: var(--text-3); font-size: 0.875rem; margin: 0; }
 .note > :last-child { margin-bottom: 0; }
 .note p, .note li { color: var(--text); }
 @media (max-width: 560px) { .note { padding: 14px 16px; } }
+
+/* ---------- compact pass (Dec 9): tighter rhythm, even photo grids, no empty columns ---------- */
+body { font-size: 1rem; line-height: 1.62; }
+.wrap { padding: 40px 24px; }
+.hero-in { padding: 36px 24px 32px; gap: 32px; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin-bottom: 16px; }
+.lede { font-size: 1.2rem; margin-bottom: 14px; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 20px; }
+h3 { font-size: 1.2rem; margin: 28px 0 10px; }
+h4 { margin: 20px 0 6px; }
+p { margin-bottom: 0.9em; }
+figure, .figs { margin: 20px 0; }
+figcaption { margin-top: 6px; font-size: 0.82rem; line-height: 1.45; }
+.row { gap: 32px; margin-bottom: 36px; }
+.solo, .media-full { margin-bottom: 28px; }
+.media > figure, .media > .figs { margin-bottom: 12px; }
+.media-full > figure:not(.clip) img { max-height: 420px; }
+.note { padding: 14px 18px; }
+th, td { padding: 7px 12px 7px 0; }
+.figs.reel { grid-auto-columns: 160px; gap: 12px; margin: 14px 0 6px; }
+
+/* photo grids beside text: same-size square crops, so mixed portrait/landscape shots don't make tall ragged rows */
+.media .figs.grid img, .media .figs.grid3 img, .media .figs.grid4 img { aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 861px) {
+  .media .figs.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .media .figs.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .media .figs.grid4 { gap: 10px; }
+  /* whichever column is shorter follows you down the page, instead of leaving a blank column */
+  .row > .media { position: sticky; top: 72px; }
+  .row > .txt { top: 72px; }
+}
+@media (max-width: 860px) {
+  .wrap { padding: 32px 16px; }
+  .row { gap: 16px; margin-bottom: 28px; }
+  .media .figs.grid, .media .figs.grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (min-width: 861px) { .row { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+/* screen photos are all 4:3 landscape: keep their full frame instead of square-cropping the UI text */
+.media .figs.grid3 img { aspect-ratio: 4 / 3; }
+/* 2- or 4-photo grids: two columns, so no row is left with an empty slot */
+@media (min-width: 861px) {
+  .media .figs.grid:has(> :nth-child(2):last-child),
+  .media .figs.grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
