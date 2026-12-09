@@ -95,12 +95,14 @@ li::marker { color: var(--ink-3); }
 .solo:last-child { margin-bottom: 0; }
 
 /* text left, photos right; both start at the same top edge */
-.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: start; margin: 0 0 36px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; margin: 0 0 36px; }
 .row:last-child { margin-bottom: 0; }
 .row + .row { padding-top: 36px; border-top: 1px solid var(--line); }
 /* tables that need the width (the build plan) stack instead */
 .row.stack { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.row.stack .txt { max-width: var(--read); }
+.row.stack .txt { columns: 2; column-gap: 44px; }
+.row.stack .txt > h3, .row.stack .txt > h4 { column-span: all; }
+.row.stack .txt p { break-inside: avoid; }
 
 /* tables */
 table { border-collapse: collapse; width: 100%; margin: 4px 0 0; font: 400 0.88rem/1.45 var(--sans); }
@@ -109,29 +111,43 @@ th { color: var(--ink); font-weight: 600; }
 td { color: var(--ink-2); }
 .txt table th { width: 30%; }
 
-/* media */
+/* media: the photo column is as wide as the text, so photos stay large */
 .media-full { margin-top: 18px; }
 figure { margin: 0; }
 figure img, .clip video { width: 100%; border-radius: var(--r); background: var(--plate); }
-figcaption { font: 400 0.78rem/1.4 var(--sans); color: var(--ink-3); margin-top: 6px; }
-.media { display: grid; gap: 12px; }
-.media > figure img, .media-full > figure img { max-height: 340px; object-fit: contain; }
-.media:has(> figure + figure) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.media:has(> figure + figure) > figure img { aspect-ratio: 4 / 3; object-fit: cover; max-height: none; }
+main figure img { cursor: zoom-in; }
+main figure img:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+figcaption { font: 400 0.8rem/1.4 var(--sans); color: var(--ink-3); margin-top: 6px; }
+.media { display: grid; gap: 14px; align-self: start; }
+.media.pin { position: sticky; top: 66px; }
+.media > figure img, .media-full > figure img { max-height: 460px; object-fit: contain; }
+/* loose photos stack in one column at full width */
+.media > figure + figure img, .media > figure:has(+ figure) img { aspect-ratio: 16 / 10; object-fit: cover; max-height: none; }
 
-.figs { display: grid; gap: 10px; margin: 0; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figs { display: grid; gap: 12px; margin: 0; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .figs img { aspect-ratio: 4 / 3; object-fit: cover; }
-.figs.grid:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.figs.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figs.grid:has(> :nth-child(7)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figs.grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .figs.grid4 img { aspect-ratio: 3 / 4; }
-.figs.strip, .figs.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figs.strip > :first-child { grid-column: 1 / -1; }
 .figs.tiles img { aspect-ratio: 1; }
 .figs.reel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.figs.reel:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.figs.reel:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .clip video { display: block; aspect-ratio: 9 / 16; object-fit: cover; }
 .figs.plan { display: block; }
 .figs.plan th:first-child { width: 22%; }
+
+/* expanded photo */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+.lightbox::backdrop { background: rgb(10 10 12 / 0.9); }
+.lightbox figure { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 64px 24px; gap: 10px; pointer-events: none; }
+.lightbox img { width: auto; max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; background: none; pointer-events: auto; }
+.lightbox figcaption { color: #e6e6e2; font-size: 0.9rem; text-align: center; max-width: 70ch; }
+.lb-btn { position: fixed; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; background: rgb(0 0 0 / 0.5); color: #fff; font: 400 1.6rem/1 var(--sans); cursor: pointer; }
+.lb-btn:hover, .lb-btn:focus-visible { background: rgb(0 0 0 / 0.8); outline: 2px solid #fff; outline-offset: 2px; }
+.lb-close { top: 14px; right: 14px; }
+.lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
 
 /* side-by-side groups: setback | triumph, the four computational-thinking ideas */
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; margin: 0 0 26px; }
@@ -144,18 +160,19 @@ footer .wrap { padding: 24px; }
 footer p { font: 400 0.8rem var(--sans); color: var(--ink-3); margin: 0; }
 
 @media (max-width: 860px) {
+  .media.pin { position: static; }
   .hero-in { grid-template-columns: minmax(0, 1fr); padding: 28px 16px; gap: 20px; }
   .wrap { padding: 32px 16px; }
   .bar-in { padding: 0 16px; gap: 16px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .solo.long { columns: 1; }
+  .solo.long, .row.stack .txt { columns: 1; }
   .cols, .cols:has(> :nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); }
   .cols > .solo { margin-bottom: 18px; }
 }
 @media (max-width: 560px) {
   body { font-size: 1rem; }
   .bar nav { display: none; }
-  .media:has(> figure + figure), .figs.strip { grid-template-columns: minmax(0, 1fr); }
+  .lightbox figure { padding: 60px 8px 16px; }
   .figs.grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* small label above a section title, naming the assignment section it answers */

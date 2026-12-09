@@ -53,6 +53,50 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     <p><span class="mono">metadata+</span> &middot; {{AUTHOR}} &middot; {{YEAR}}</p>
   </div>
 </footer>
+<dialog class="lightbox" aria-label="Expanded image">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous image">&lsaquo;</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next image">&rsaquo;</button>
+</dialog>
+<script>
+// Click any photo to expand it. Arrow keys move between photos; Esc or a click outside closes.
+(() => {
+  const dlg = document.querySelector('.lightbox');
+  if (!dlg || !dlg.showModal) return;
+  const big = dlg.querySelector('img'), cap = dlg.querySelector('figcaption');
+  const imgs = [...document.querySelectorAll('main figure img')];
+  let i = 0, opener = null;
+  const show = n => {
+    i = (n + imgs.length) % imgs.length;
+    const src = imgs[i];
+    big.src = src.currentSrc || src.src; big.alt = src.alt;
+    const fc = src.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : src.alt;
+  };
+  imgs.forEach((img, n) => {
+    img.tabIndex = 0; img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Expand image: ' + img.alt);
+    const open = () => { opener = img; show(n); dlg.showModal(); };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+  dlg.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+})();
+// Keep a short photo column in view beside long text (only when it fits on screen).
+(() => {
+  const fit = () => document.querySelectorAll('.row:not(.stack) .media').forEach(m => {
+    const t = m.parentElement.querySelector('.txt');
+    m.classList.toggle('pin', m.offsetHeight < innerHeight - 100 && t.offsetHeight > m.offsetHeight + 120);
+  });
+  addEventListener('load', fit); addEventListener('resize', fit);
+})();
+</script>
 <script>
 // Light/dark toggle. Light by default; a dark choice is saved per browser.
 (() => {
