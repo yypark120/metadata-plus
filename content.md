@@ -3,7 +3,7 @@ title: metadata+
 author: John Park
 context: SI 436, University of Michigan, Fall 2026
 description: A camera-mounted field tool that records local heat and humidity with every photo, for environmental justice documentation.
-tagline: metadata+ takes every photo taken and turns it into a chance for true, real-time environmental justice. reflect data through statistics and tell your world’s story, not just the average.
+tagline: metadata+ turns every photo into real-time environmental justice data, telling your world’s story, not just the average.
 hero: assets/renders/01_hero_screen_side.png
 hero_alt: CAD render of metadata+: a white case with a touchscreen and a vented sensor pod, on a camera hot-shoe foot
 ---
@@ -65,7 +65,7 @@ metadata+ is for photographers, students, and community members investigating lo
 
 # Building it
 
-I started with a paper sketch in Week 10, then measured the board with digital calipers: hole spacing, component heights, and screen dimensions. Those numbers went straight into the CAD model and AutoCAD, paired with proper knowledge of port layout and connectivity. Before printing a whole case, I printed small test pieces: a ring to check the board's outline and three camera feet at 18.0, 18.2 and 18.4 mm to find the one that fit the a6400's hot shoe. The 18.2 mm foot fit, and every version after used it.
+I started with a paper sketch in Week 10, then measured the board with digital calipers: hole spacing, component heights, and screen dimensions. Those numbers went straight into the OpenSCAD model, paired with proper knowledge of port layout and connectivity. Before printing a whole case, I printed small test pieces: a ring to check the board's outline and three camera feet at 18.0, 18.2 and 18.4 mm to find the one that fit the a6400's hot shoe. The 18.2 mm foot fit, and every version after used it.
 
 Next, I got the electronics working outside any case, one piece at a time: the screen, then the DHT22 sensor, then the WiFi connection to the weather service, then saving readings to memory. Once the basic device worked, I added the two features that make it a field tool instead of a thermometer: surface tags, so each reading records what I'm standing on, and a Bluetooth link to the camera, so pressing the shutter saves a reading automatically. The case went through three versions before the final print in PLA Tough+.
 
@@ -139,7 +139,7 @@ The differences between surfaces were small, about 1.3 °F, which is close to th
 
 # Making skills
 
-Before this course, I hadn’t used AutoCAD for printing or a 3D Printer before. The labs built skills one at a time: sketching on paper before building, taking a device apart to see what's inside, wiring circuits on a breadboard, then programming them to react to light, sound, motion and temperature. metadata+ uses something from almost every lab; each section below shows what I learned and where it came back in the final project.
+Before this course, I hadn’t used CAD software or a 3D printer. The labs built skills one at a time: sketching on paper before building, taking a device apart to see what's inside, wiring circuits on a breadboard, then programming them to react to light, sound, motion and temperature. metadata+ uses something from almost every lab; each section below shows what I learned and where it came back in the final project.
 
 <!-- Your submissions on Canvas (SI 436 001 FA 2026). Lab 7: Robot was the one you skipped (5 of 7). -->
 
@@ -269,7 +269,7 @@ This taught me two things I'll bring to any job: when a fix doesn't work, find t
 
 ## A triumph
 
-My triumph was seeing the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Seeing them run as one device, triggered by the camera's own shutter button, was the moment metadata+ stopped being a set of experiments and became a tool someone could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud of an RGB flashlight on a breadboard. Weeks later, I had built something that combines photography, which I care about, with a real question about whose conditions get counted.
+My triumph was seeing the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Seeing them run as one device, triggered by the camera's own shutter button, was the moment metadata+ stopped being a set of experiments and became a tool someone could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud of an RGB nightlight on a breadboard. Weeks later, I had built something that combines photography, which I care about, with a real question about whose conditions get counted.
 
 # Sources & AI use
 
