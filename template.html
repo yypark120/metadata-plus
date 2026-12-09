@@ -54,12 +54,12 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
   </div>
 </footer>
 <script>
-// Light/dark toggle. Saved per browser; without a saved choice the page follows the system setting.
+// Light/dark toggle. Light by default; a dark choice is saved per browser.
 (() => {
   const btn = document.querySelector('.theme-toggle');
   if (!btn) return;
   const root = document.documentElement;
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = () => root.dataset.theme === 'dark';
   const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
   label();
   btn.addEventListener('click', () => {
@@ -67,7 +67,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
     label();
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
 })();
 </script>
 <script>
