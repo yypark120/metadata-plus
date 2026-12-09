@@ -1,7 +1,7 @@
 ---
 title: metadata+
 author: John Park
-context: SI 436, University of Michigan, Fall 2026
+context: John Park · [yypark@umich.edu](mailto:yypark@umich.edu) · SI 436, University of Michigan, Fall 2026
 description: A camera-mounted field tool that records local heat and humidity with every photo, for environmental justice documentation.
 tagline: metadata+ turns every photo into real-time environmental justice data, telling your world’s story, not just the average.
 hero: assets/renders/01_hero_screen_side.png

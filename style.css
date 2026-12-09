@@ -175,3 +175,4 @@ footer p { font: 400 0.8rem var(--sans); color: var(--ink-3); margin: 0; }
 }
 /* small label above a section title, naming the assignment section it answers */
 .kicker { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.context a { text-transform: none; letter-spacing: 0.02em; }
