@@ -28,7 +28,6 @@ metadata+ combines my interest in photography with environmental justice. I beli
 
 The question that metadata+ asks is: how different is the temperature in real-time measurements compared to the official average, and is that measurable without having to stop and set up a separate device?
 
-![Week 10 concept sketch](assets/photos/week10_sketch.jpg "First sketch of the idea (Week 10).")
 
 # The device
 
@@ -69,12 +68,17 @@ I started with a paper sketch in Week 10, then measured the board with digital c
 
 Next, I got the electronics working outside any case, one piece at a time: the screen, then the DHT22 sensor, then the WiFi connection to the weather service, then saving readings to memory. Once the basic device worked, I added the two features that make it a field tool instead of a thermometer: surface tags, so each reading records what I'm standing on, and a Bluetooth link to the camera, so pressing the shutter saves a reading automatically. The case went through three versions before the final print in PLA Tough+.
 
+![Week 10 concept sketch](assets/photos/week10_sketch.jpg "First sketch of the idea (Week 10).")
+
+![Parameter code beside the model it generates](assets/renders/06_code_to_model.png "Every dimension in the model is a named variable.")
+
 ## From idea to plan
 
 My first concept (Working Session #1, Oct 28) was a portable environmental-learning "creature" for elementary-age kids, with three illuminated eyes for UV, particulate pollution, and temperature/humidity. Each eye would change color to show a measurement band, a small display would show specific readings, and flexible tripod legs would let it clip to a backpack, stand on a surface, or fold into a handheld grip. The goal was a hands-on way for children to investigate their surroundings together and ask who makes environmental decisions. I planned to fully prototype one channel first.
 
 By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity channel and moved it onto my interest of photography and cameras: a camera-mounted environmental-justice companion with its own GPS, a temperature/humidity sensor, and a small display showing live readings next to researched context for four to six local locations. The final build kept that idea but changed most of the parts:
 
+::: plan
 <table>
 <tr><th></th><th>Planned (Nov 11)</th><th>Built (Dec)</th></tr>
 <tr><th>Board</th><td>Adafruit ESP32 Feather V2</td><td>ESP32-2432S028R (CYD) with built-in 2.8" touchscreen</td></tr>
@@ -85,6 +89,7 @@ By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity ch
 <tr><th>Wiring</th><td>STEMMA QT cables, perfboard, soldering</td><td>Sensor plugged into the board's CN1 port, no soldering</td></tr>
 <tr><th>Mount</th><td>Locking camera-shoe adapter, screws</td><td>Printed 18.2 mm foot, screwless snap-fit case</td></tr>
 </table>
+:::
 
 Most of the changes came from simplifying. The CYD board has the screen, touch input, WiFi and Bluetooth built in, so one part replaced the Feather, the OLED, the button and most of the cables, and I didn't need to solder anything. I dropped GPS and the preloaded location cards because photo metadata would already display that, so it would be a redundant measurement. Comparing the airport in real time turned out to be the stronger idea: instead of showing what I had already read about a place, the device shows the gap as it happens, wherever the user is. The camera link wasn't in the original plan at all, but it meant every photo got a reading without an extra step.
 
@@ -93,8 +98,6 @@ Most of the changes came from simplifying. The CYD board has the screen, touch i
 ![Exploded view: shell, board, bezel, sensor and grille cap](assets/renders/03_exploded.png "Exploded view of the v3 case: shell with built-in camera foot, board, bezel, sensor and snap-on grille cap.")
 
 I modeled the case in OpenSCAD using code-based design. Every measurement, like the board size, wall thickness, clearance between parts and foot width, is a named variable at the top of the file. When a test print came out too tight or too loose, I changed one number and every part that depended on it updated, so the shell, bezel and cap always stayed proportionate.
-
-![Parameter code beside the model it generates](assets/renders/06_code_to_model.png "Every dimension in the model is a named variable.")
 
 ## Iterations
 
@@ -233,7 +236,7 @@ Building metadata+ took me past what the labs covered. I learned to design in Op
 
 The research side mattered just as much. Deciding what to measure is a choice about whose conditions count. An airport is a reasonable place for an official sensor, but it means the official record describes open land, not the blocks where people walk, wait and work. I also had to be careful about what the device can claim: it gives evidence for questions, not proof.
 
-::: grid3
+::: strip
 ![3D printer mid-print](assets/photos/skill_3d_printing.jpg "Printing the case on the X1 Carbon.")
 ![Calipers measuring the board](assets/photos/skill_measuring.jpg "Measuring the board for the CAD model.")
 ![Parameter code beside the model](assets/renders/06_code_to_model.png "CAD written as code.")
@@ -241,13 +244,25 @@ The research side mattered just as much. Deciding what to measure is a choice ab
 
 ## Computational thinking
 
-**Decomposition:** I split the device into parts (screen, sensor, WiFi, weather lookup, camera link, storage, case) and got each one working alone before combining them. That's how I knew the crash came from Bluetooth and WiFi running together, not from either one.
+::: cols
 
-**Pattern recognition:** In the field, I compared every reading against the airport to see where the gap grew. While debugging, I noticed that every plain weather address was redirected to HTTPS, which meant I needed a secure connection rather than a different source.
+### Decomposition
 
-**Abstraction:** "How hot is it where I am?" is a complicated question, so I reduced it to four values per photo: temperature, humidity, surface type and time.
+I split the device into parts (screen, sensor, WiFi, weather lookup, camera link, storage, case) and got each one working alone before combining them. That's how I knew the crash came from Bluetooth and WiFi running together, not from either one.
 
-**Algorithmic design:** The device follows one rule: shutter, save a mark, offer a surface tag, store it, export as CSV. Building the case followed a loop too: measure, print, test, adjust.
+### Pattern recognition
+
+In the field, I compared every reading against the airport to see where the gap grew. While debugging, I noticed that every plain weather address was redirected to HTTPS, which meant I needed a secure connection rather than a different source.
+
+### Abstraction
+
+"How hot is it where I am?" is a complicated question, so I reduced it to four values per photo: temperature, humidity, surface type and time.
+
+### Algorithmic design
+
+The device follows one rule: shutter, save a mark, offer a surface tag, store it, export as CSV. Building the case followed a loop too: measure, print, test, adjust.
+
+:::
 
 # Limitations
 
@@ -258,6 +273,8 @@ There's a lot this prototype can't do yet. It measures one spot at a time, so a 
 # Reflection
 
 At the start of the semester, wiring my first circuits in Lab 3 felt complicated: one wire in the wrong place and nothing worked. By the end, I had designed, coded and printed a device that talks to my camera and pulls live data from the National Weather Service. The biggest change wasn't any single skill, but rather my mentality: learning to expect things to break and to work through them one piece at a time instead of getting stuck or hung up on certain steps.
+
+::: cols
 
 ## A setback
 
@@ -270,6 +287,8 @@ This taught me two things I'll bring to any job: when a fix doesn't work, find t
 ## A triumph
 
 My triumph was seeing the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Seeing them run as one device, triggered by the camera's own shutter button, was the moment metadata+ stopped being a set of experiments and became a tool someone could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud of an RGB nightlight on a breadboard. Weeks later, I had built something that combines photography, which I care about, with a real question about whose conditions get counted.
+
+:::
 
 # Sources & AI use
 

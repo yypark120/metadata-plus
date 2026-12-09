@@ -130,6 +130,7 @@ def convert(md):
         txt, med, head = [], [], None
 
     open_section = False
+    in_cols = False
     for raw in lines:
         line = raw.rstrip()
         if not line.strip():
@@ -148,6 +149,10 @@ def convert(md):
             else:
                 head = f"<h{lvl+1}>{inline(title)}</h{lvl+1}>"
             continue
+        if line.strip() == "::: cols" and not in_figs:
+            end_block(); out.append('<div class="cols">'); in_cols = True; continue
+        if line.strip() == ":::" and in_cols and not in_figs:
+            end_block(); out.append("</div>"); in_cols = False; continue
         if line.startswith("::: "):
             flush(); kind = line[4:].strip()
             med.append(f'<div class="figs {html.escape(kind)}">'); in_figs = True; continue

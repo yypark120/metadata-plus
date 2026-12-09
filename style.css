@@ -239,3 +239,35 @@ th, td { padding: 7px 12px 7px 0; }
   .media .figs.grid:has(> :nth-child(2):last-child),
   .media .figs.grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- concise pass 2 (Dec 9): use the full width ---------- */
+/* text-only blocks span the page in two newspaper columns instead of one narrow column */
+@media (min-width: 861px) {
+  .wrap > .solo { max-width: none; }
+  .wrap > .solo > .note, .wrap > .solo > ul { columns: 2; column-gap: 40px; }
+  .wrap > .solo li { break-inside: avoid; }
+}
+/* side-by-side groups (setback | triumph, the four computational-thinking ideas) */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 28px; margin: 0 0 28px; align-items: start; }
+.cols > .solo { margin: 0; max-width: none; }
+.cols .note { columns: auto; height: 100%; }
+.cols h4 { margin-top: 0; }
+/* plan vs. built table beside its text */
+.figs.plan { margin: 0; }
+.figs.plan table { max-width: none; font-size: 0.85rem; margin: 0; }
+.figs.plan th { width: auto; }
+/* lab rows whose only media is component tiles: tiles full width under the text */
+.row:has(> .media > .figs.tiles:only-child), .row:has(> .media > .figs.strip:only-child) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.row:has(> .media > .figs.tiles:only-child) > *, .row:has(> .media > .figs.strip:only-child) > * { position: static; }
+.figs.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.figs.strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 861px) {
+  .row:has(> .media > .figs.tiles:only-child) .note, .row:has(> .media > .figs.strip:only-child) .note { columns: 2; column-gap: 40px; }
+  .row:has(> .media > .figs.tiles:only-child) li { break-inside: avoid; }
+  .media .figs.tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* video reels beside their text: all clips in one row, filling the column */
+  .media .figs.reel { grid-auto-columns: minmax(0, 1fr); overflow: visible; padding-bottom: 0; }
+  /* four computational-thinking cards in one row */
+  .cols:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 861px) { .media .figs.grid:has(> :nth-child(7):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
