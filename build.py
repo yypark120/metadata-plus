@@ -64,11 +64,8 @@ def figure(alt, src, cap):
         poster = f"assets/photos/{stem}.jpg"
         p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
         mute = "" if has_audio(os.path.join(ROOT, src)) else " muted"   # clips with sound keep it
-        vtt = f"assets/captions/{stem}.vtt"   # sound clips get a caption track describing the audio
-        track = (f'<track kind="captions" src="{vtt}" srclang="en" label="English (sound description)">'
-                 if os.path.exists(os.path.join(ROOT, vtt)) else "")
         return (f'<figure class="clip"><video src="{html.escape(src)}"{p_attr} controls{mute} playsinline '
-                f'preload="none" aria-label="{alt_e}">{track}</video>{cap_html}</figure>')
+                f'preload="none" aria-label="{alt_e}"></video>{cap_html}</figure>')
     if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
         return f'<figure><img src="{html.escape(src)}" alt="{alt_e}" loading="lazy" decoding="async">{cap_html}</figure>'
     missing.append(src)

@@ -88,14 +88,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   dlg.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
-// Keep a short photo column in view beside long text (only when it fits on screen).
-(() => {
-  const fit = () => document.querySelectorAll('.row:not(.stack) .media').forEach(m => {
-    const t = m.parentElement.querySelector('.txt');
-    m.classList.toggle('pin', m.offsetHeight < innerHeight - 100 && t.offsetHeight > m.offsetHeight + 120);
-  });
-  addEventListener('load', fit); addEventListener('resize', fit);
-})();
 </script>
 <script>
 // Light/dark toggle. Light by default; a dark choice is saved per browser.

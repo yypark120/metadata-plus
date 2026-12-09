@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=65b721c6">
+<link rel="stylesheet" href="style.css?v=7e6c3c00">
 <script>
 // Apply the saved light/dark choice before the page paints (no flash). Falls back to the system setting.
 try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -146,9 +146,9 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 <figure class="clip"><video src="assets/video/lab3_1d_rgb_nightlight.mp4" poster="assets/photos/lab3_1d_rgb_nightlight.jpg" controls muted playsinline preload="none" aria-label="Circuit 1D: RGB night-light"></video><figcaption>1D: RGB night-light.</figcaption></figure>
 </div></div></div>
 <div class="row"><div class="txt"><h4>Sound (Lab 4)</h4><div class="note"><p>While I was completing Lab 4, I learned about how pitch frequency is determined by values in the Arduino IDE and how random number selection can be populated to create games such as the Simon Says exercise (2C). The central coding theme of each of these sound exercises is the loop function (if/for loops), and learning how to program a reset functionality allows for repeated use of a program conditional on user input, rather than having it loop forever. Additionally, I learned (and mastered) the importance of constants in mapping the LEDs and buttons to specific areas. Even with increasingly complex code, making sure that your constants are set is critical to an efficient program.</p></div></div><div class="media"><div class="figs reel">
-<figure class="clip"><video src="assets/video/lab4_2a_buzzer.mp4" poster="assets/photos/lab4_2a_buzzer.jpg" controls playsinline preload="none" aria-label="Circuit 2A: buzzer playing notes"><track kind="captions" src="assets/captions/lab4_2a_buzzer.vtt" srclang="en" label="English (sound description)"></video><figcaption>2A: Buzzer.</figcaption></figure>
-<figure class="clip"><video src="assets/video/lab4_2b_trumpet.mp4" poster="assets/photos/lab4_2b_trumpet.jpg" controls playsinline preload="none" aria-label="Circuit 2B: digital trumpet"><track kind="captions" src="assets/captions/lab4_2b_trumpet.vtt" srclang="en" label="English (sound description)"></video><figcaption>2B: Digital trumpet.</figcaption></figure>
-<figure class="clip"><video src="assets/video/lab4_2c_simon_says.mp4" poster="assets/photos/lab4_2c_simon_says.jpg" controls playsinline preload="none" aria-label="Circuit 2C: Simon Says game"><track kind="captions" src="assets/captions/lab4_2c_simon_says.vtt" srclang="en" label="English (sound description)"></video><figcaption>2C: Simon Says.</figcaption></figure>
+<figure class="clip"><video src="assets/video/lab4_2a_buzzer.mp4" poster="assets/photos/lab4_2a_buzzer.jpg" controls playsinline preload="none" aria-label="Circuit 2A: buzzer playing notes"></video><figcaption>2A: Buzzer.</figcaption></figure>
+<figure class="clip"><video src="assets/video/lab4_2b_trumpet.mp4" poster="assets/photos/lab4_2b_trumpet.jpg" controls playsinline preload="none" aria-label="Circuit 2B: digital trumpet"></video><figcaption>2B: Digital trumpet.</figcaption></figure>
+<figure class="clip"><video src="assets/video/lab4_2c_simon_says.mp4" poster="assets/photos/lab4_2c_simon_says.jpg" controls playsinline preload="none" aria-label="Circuit 2C: Simon Says game"></video><figcaption>2C: Simon Says.</figcaption></figure>
 </div></div></div>
 <div class="row"><div class="txt"><h4>Motion (Lab 5)</h4><div class="note"><p>Lab 5 was about sensors that cause motion and alerts. In 3A, a potentiometer turned a servo motor to match the knob's position. 3B used an ultrasonic sensor to measure distance and change an LED's color as something got closer, and 3C turned that into a motion alarm with a buzzer. All three follow the same pattern: read a value, compare it to a threshold, then act.  Similarly, metadata+ runs the same loop: read the temperature, compare it to the airport, and show the difference.</p></div></div><div class="media"><div class="figs reel">
 <figure class="clip"><video src="assets/video/lab5_3a_servo.mp4" poster="assets/photos/lab5_3a_servo.jpg" controls muted playsinline preload="none" aria-label="Circuit 3A: servo motor turned by a potentiometer"></video><figcaption>3A: Servo motor.</figcaption></figure>
@@ -239,14 +239,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   dlg.addEventListener('close', () => { if (opener) opener.focus(); });
-})();
-// Keep a short photo column in view beside long text (only when it fits on screen).
-(() => {
-  const fit = () => document.querySelectorAll('.row:not(.stack) .media').forEach(m => {
-    const t = m.parentElement.querySelector('.txt');
-    m.classList.toggle('pin', m.offsetHeight < innerHeight - 100 && t.offsetHeight > m.offsetHeight + 120);
-  });
-  addEventListener('load', fit); addEventListener('resize', fit);
 })();
 </script>
 <script>
