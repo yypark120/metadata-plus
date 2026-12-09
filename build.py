@@ -212,7 +212,7 @@ def main():
     page = (page.replace("{{TITLE}}", html.escape(meta.get("title", "metadata+")))
                 .replace("{{DESCRIPTION}}", html.escape(meta.get("description", "")))
                 .replace("{{AUTHOR}}", html.escape(meta.get("author", "")))
-                .replace("{{CONTEXT}}", inline(meta.get("context", "")))
+                .replace("{{CONTEXT}}", "<br>".join(inline(p.strip()) for p in meta.get("context", "").split(" | ")))
                 .replace("{{TAGLINE}}", tag_html)
                 .replace("{{HERO}}", figure(meta.get("hero_alt", ""), hero_img, "") if hero_img else "")
                 .replace("{{NAV}}", nav)
