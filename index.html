@@ -9,12 +9,16 @@
 <meta property="og:title" content="metadata+">
 <meta property="og:description" content="A camera-mounted field tool that records local heat and humidity with every photo, for environmental justice documentation.">
 <meta property="og:image" content="assets/renders/01_hero_screen_side.png">
-<meta name="theme-color" content="#1d1f21">
+<meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+// Apply the saved light/dark choice before the page paints (no flash). Falls back to the system setting.
+try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +26,10 @@
   <div class="bar-in">
     <a class="brand" href="#top">metadata+</a>
     <nav aria-label="Sections"><a href="#the-problem">The problem</a><a href="#the-device">The device</a><a href="#building-it">Building it</a><a href="#field-test">Field test</a><a href="#making-skills">Making skills</a><a href="#limitations">Limitations</a><a href="#reflection">Reflection</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Light / dark">
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
@@ -197,6 +205,23 @@
     <p><span class="mono">metadata+</span> &middot; John Park &middot; 2026</p>
   </div>
 </footer>
+<script>
+// Light/dark toggle. Saved per browser; without a saved choice the page follows the system setting.
+(() => {
+  const btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  const root = document.documentElement;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+})();
+</script>
 <script>
 // Highlight the section you're reading in the top bar (orange). Page works fine without it.
 (() => {
