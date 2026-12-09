@@ -18,15 +18,15 @@ HOW TO EDIT
 
 # The problem | Problem-Based Project
 
-Environmental conditions and access to resources like shade, cooling, and trees are not distributed equally. Lower-income communities and communities of color often experience greater environmental inequality, and they may not have the proper representation to speak out for change in their areas. Exposure to harmful conditions, and the ability to reduce it, are shaped by planning, investment, data, and access to resources, not just individual choices.
+Environmental conditions and access to resources like shade, cooling, and trees are not distributed equally. Lower-income communities and communities of color often experience greater environmental inequality, and they may not have the proper representation to speak out for change in their areas. Exposure to harmful conditions, and the ability to reduce it, depends on planning, investment, and data more than individual choices.
 
-Earlier this semester I looked at two cases with the same pattern. In Leamington, Ontario, commercial greenhouse lighting brightened the night for nearby residents and produced skyglow visible as far away as Detroit, whose residents fall outside the jurisdictions that regulate it. In Northeast Queens, the FAA moved LaGuardia flights away from the U.S. Open and over Bayside, Flushing, and Whitestone, then kept the route year-round; residents absorbed the noise while the FAA kept control of the decision. In both cases, the people living with the light or the noise had little say in the decision. Leamington also showed me that "environment" includes things like darkness and the night sky, not only land, air, and water.
+Earlier this semester I looked at two cases with the same pattern. In Leamington, Ontario, commercial greenhouse lighting brightened the night for nearby residents and produced skyglow visible as far away as Detroit, whose residents fall outside the jurisdictions that regulate it. In Northeast Queens, the FAA moved LaGuardia flights away from the U.S. Open and over Bayside, Flushing, and Whitestone, then kept the route year-round; residents absorbed the noise while the FAA kept control of the decision. In both cases, the people living with the light or the noise had little say over it. Leamington also showed me that "environment" covers things like darkness and the night sky, in addition to land, air, and water.
 
-Heat works the same way. Ann Arbor’s official temperature comes from one NWS station at the municipal airport (KARB), south of downtown and surrounded by open land. That average is what forecasts and weather apps usually report, but it doesn’t represent the bus stops, sidewalks, and buildings that people work and walk by every day. The people who feel that difference most, like people who walk or take the bus, outdoor workers, and renters who can't add shade or cooling, usually aren't the ones deciding where stations go or which streets get trees. If the official data doesn't show the gap, it's easy to act as if the gap isn't there. That gap is what I wanted to measure.
+Heat works the same way. Ann Arbor’s official temperature comes from one NWS station at the municipal airport (KARB), south of downtown and surrounded by open land. That average is what forecasts and weather apps usually report, but it doesn’t represent the bus stops, sidewalks, and buildings that people work and walk by every day. People who walk or take the bus, outdoor workers, and renters who can't add shade or cooling feel that difference most, and they usually aren't the ones deciding where stations go or which streets get trees. If the official data doesn't show the gap, it's easy to act as if it isn't there, so I wanted a way to measure it myself.
 
 metadata+ combines my interest in photography with environmental justice. I believe every photo tells a story, and this project tries to connect what people can see and photograph with measured information about these inequalities.
 
-metadata+ asks two questions: how different is the real-time temperature from the official average, and can you measure that difference without stopping to set up a separate device?
+With metadata+, I wanted to answer two questions: how different is the real-time temperature from the official average, and can you measure that difference without stopping to set up a separate device?
 
 
 # The device | Problem-Based Project
@@ -91,7 +91,7 @@ By Working Session #2 (Nov 11), I had narrowed it to the temperature/humidity ch
 </table>
 :::
 
-Most of the changes came from simplifying. The CYD board has the screen, touch input, WiFi and Bluetooth built in, so one part replaced the Feather, the OLED, the button and most of the cables, and I didn't need to solder anything. I dropped GPS and the preloaded location cards because each photo's metadata already records that, so a second measurement would be redundant. Comparing against the airport in real time ended up being a better idea than the location cards: instead of repeating what I'd already read about a place, the device shows the gap as it happens, wherever you are. The camera link wasn't in the original plan at all, but it meant every photo got a reading without an extra step.
+Most of the changes came from simplifying. The CYD board has the screen, touch input, WiFi and Bluetooth built in, so one part replaced the Feather, the OLED, the button and most of the cables, and I didn't need to solder anything. I dropped GPS because each photo's metadata already covers location, so a second measurement would be redundant. Comparing against the airport in real time also worked better than the preloaded location cards: instead of repeating what I'd already read about a place, the device shows the gap as it happens, wherever you are. The camera link wasn't in the original plan at all, but it meant every photo got a reading without an extra step.
 
 ## The enclosure
 
@@ -101,7 +101,7 @@ I modeled the case in OpenSCAD, where the model is written as code. Every measur
 
 ## Iterations
 
-The test feet came first: three widths printed side by side, and 18.2 mm was the one that slid into the hot shoe snugly without forcing it. The early draft case held the board, but its sensor pod was too short, so the DHT22 sat crooked instead of lying flat. In v2, the sensor stood on its edge in a narrow pod, and the cap that covers it was loose. The problem was the sensor itself: it is 15.5 mm wide, the bay was 15 mm, and it pushed the pod walls outward. v3 made the pod taller and wider so the sensor lies flat, held 1.5 mm off the case wall so the board's warmth doesn't reach it. For the cap, instead of guessing, I printed six versions at once with crush ribs from 0.25 to 0.70 mm. Cap 1, with the smallest ribs, pressed in by hand and stayed put.
+The test feet came first: three widths printed side by side, and 18.2 mm was the one that slid into the hot shoe snugly without forcing it. The early draft case held the board, but its sensor pod was too short, so the DHT22 sat crooked instead of lying flat. In v2, the sensor stood on its edge in a narrow pod, and the cap that covers it was loose because the sensor is 15.5 mm wide and the bay was only 15 mm, so it pushed the pod walls outward. v3 made the pod taller and wider so the sensor lies flat, held 1.5 mm off the case wall so the board's warmth doesn't reach it. For the cap, instead of guessing, I printed six versions at once with crush ribs from 0.25 to 0.70 mm. Cap 1, with the smallest ribs, pressed in by hand and stayed put.
 
 ::: grid
 ![Three test feet for the camera's hot shoe](assets/renders/foot_test_render.png "Test feet at 18.0, 18.2 and 18.4 mm to find the hot-shoe fit.")
@@ -129,7 +129,7 @@ I tested on Monday, December 7, between 9:28 and 9:33 p.m., on a cold night on t
 
 Every reading was 8.6 to 9.9 °F warmer than the airport. The pavement by the building was warmest at 36.5 °F, the grass averaged 35.6 °F over four marks, and the shaded spot read 35.2 °F. Humidity stayed between 66 and 69 percent.
 
-The differences between surfaces were small, about 1.3 °F, which is close to the sensor's accuracy of about ±0.9 °F, so one night can't tell me much about surfaces. With no sun, pavement and grass weren't absorbing heat at different rates, so that isn't surprising. The bigger result was the gap from the airport. Some of it likely comes from standing near a heated building and from the device's own electronics, but almost 10 degrees is a lot for one official number to miss. The next step is a daytime test on a warmer day.
+The differences between surfaces were small, about 1.3 °F, which is close to the sensor's accuracy of about ±0.9 °F, so one night isn't enough to compare surfaces. With no sun, pavement and grass weren't absorbing heat at different rates, so that isn't surprising. The gap from the airport was much larger. Some of it likely comes from standing near a heated building and from the device's own electronics, but almost 10 degrees is still a lot for one official number to miss. The next step is a daytime test on a warmer day.
 
 ::: grid
 ![Field photo 1: pavement outside a building](assets/photos/field_photo_1.jpg "Mark #041 (21:28 EST, PAVED): 36.5 °F, 66% RH (+9.9 °F vs. KARB 26.6 °F).")
@@ -212,7 +212,7 @@ Knowing what these parts look like helped when I got the CYD board. I could pick
 
 ### Motion (Lab 5)
 
-Lab 5 was about sensors that cause motion and alerts. In 3A, a potentiometer turned a servo motor to match the knob's position. 3B used an ultrasonic sensor to measure distance and change an LED's color as something got closer, and 3C turned that into a motion alarm with a buzzer. All three read a value, compare it to a threshold, and then do something. metadata+ works the same way: it reads the temperature, compares it to the airport, and shows the difference.
+Lab 5 was about sensors that cause motion and alerts. In 3A, a potentiometer turned a servo motor to match the knob's position. 3B used an ultrasonic sensor to measure distance and change an LED's color as something got closer, and 3C turned that into a motion alarm with a buzzer. All three read an input, check it against a threshold, and trigger a response, which is the same pattern metadata+ uses to compare local temperature against the airport.
 
 ::: reel
 ![Circuit 3A: servo motor turned by a potentiometer](assets/video/lab5_3a_servo.mp4 "3A: Servo motor.")
@@ -248,7 +248,7 @@ The research side mattered just as much to me. Choosing what to measure meant ch
 
 ### Decomposition
 
-I split the device into parts (screen, sensor, WiFi, weather lookup, camera link, storage, case) and got each one working alone before combining them. That's how I knew the crash came from Bluetooth and WiFi running together, not from either one.
+I split the device into parts (screen, sensor, WiFi, weather lookup, camera link, storage, case) and got each one working alone before combining them. That made it clear the crash only happened when Bluetooth and WiFi ran at the same time.
 
 ### Pattern recognition
 
@@ -266,7 +266,7 @@ The device follows one fixed sequence: shutter, save a mark, offer a surface tag
 
 # Limitations | Problem-Based Project
 
-metadata+ is meant for observing and asking questions. It can't tell you whether a place is safe, and it can't prove that injustice has occurred. The prototype also has practical limits. It measures one spot at a time, so a reading describes where I'm standing, not the whole block. The DHT22 is a low-cost sensor that isn't calibrated, and it's only accurate to about ±0.9 °F, which is close to the differences I saw between surfaces. In direct sun the case itself can warm up and read high, even with the shaded pod and slanted vents, and the board and power bank give off a little heat of their own. It also has only one sensor, while my original plan had several, covering more than temperature and humidity. Every comparison is against one official station, so the gap is always measured from the airport. And my field test was one cold night, about five minutes long with no sun, so it doesn’t yet show how surfaces behave on a hot summer afternoon, which is when heat matters most.
+metadata+ is meant for observing and asking questions. It can't tell you whether a place is safe, and it can't prove that injustice has occurred. The prototype also has practical limits. It measures one spot at a time, so a reading describes where I'm standing, not the whole block. The DHT22 is a low-cost sensor that isn't calibrated, and it's only accurate to about ±0.9 °F, which is close to the differences I saw between surfaces. In direct sun the case itself can warm up and read high, even with the shaded pod and slanted vents, and the board and power bank give off a little heat of their own. It also has only one sensor, while my original plan had several that covered more than temperature and humidity. Every comparison is against a single official station (KARB), so the gap is always measured from the airport. And my field test was one cold night, about five minutes long with no sun, so it doesn’t yet show how surfaces behave on a hot summer afternoon, which is when heat matters most.
 
 # Critical reflection
 
@@ -280,11 +280,11 @@ My biggest setback was the sensor cap, the small vented piece that snaps over th
 
 So I stopped guessing at sizes and worked out why it was loose. The DHT22 is 15.5 mm wide, but the bay I had designed for it was only 15 mm. The sensor was pushing the pod walls outward, so the opening was bigger than the model said, and no cap sized to the model could grip it. I redesigned the pod in v3 so the sensor lies flat with room around it. Then, instead of printing one cap at a time and waiting about an hour between tries, I printed six caps in one batch, each with slightly different crush ribs, and marked them with dots so I could tell them apart. Cap 1, with the smallest ribs, pressed in by hand and held the sensor firmly in place, which finally made the case ready for the field.
 
-This taught me two things I'll bring to any job: when a fix doesn't work, find the cause before trying another fix, and when testing takes time, test several options at once so one round of waiting gives a real answer.
+This taught me two things I'll bring to any job: when a fix doesn't work, find the cause before trying another fix, and when testing takes time, test several options at once so one round of waiting gives me an answer.
 
 ## A triumph
 
-My triumph was the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Once they ran as one device, triggered by the camera's own shutter button, metadata+ stopped feeling like a set of separate experiments and started feeling like something a person could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud of an RGB nightlight on a breadboard. Weeks later, I had built something that combines photography, which I care about, with a real question about whose conditions get counted.
+My triumph was the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Once they ran as one device, triggered by the camera's own shutter button, metadata+ stopped feeling like a set of separate experiments and started feeling like something a person could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud just to get an RGB nightlight working on a breadboard, and a few weeks later I had built something that combines photography, which I care about, with a question about whose conditions get counted.
 
 :::
 
