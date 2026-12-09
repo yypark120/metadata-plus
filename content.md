@@ -16,7 +16,7 @@ HOW TO EDIT
 - Rubric: Problem-Based Project, Making Skills and Reflection each need 300+ words.
 -->
 
-# The problem
+# The problem | Problem-Based Project
 
 Environmental conditions and access to resources like shade, cooling, and trees are not distributed equally. Lower-income communities and communities of color often experience greater environmental inequality, and they may not have the proper representation to speak out for change in their areas. Exposure to harmful conditions, and the ability to reduce it, are shaped by planning, investment, data, and access to resources, not just individual choices.
 
@@ -29,7 +29,7 @@ metadata+ combines my interest in photography with environmental justice. I beli
 The question that metadata+ asks is: how different is the temperature in real-time measurements compared to the official average, and is that measurable without having to stop and set up a separate device?
 
 
-# The device
+# The device | Problem-Based Project
 
 metadata+ is for photographers, students, and community members investigating local environmental conditions. It attaches to the accessory shoe of my Sony a6400 and runs from a separate USB power bank.
 
@@ -62,7 +62,7 @@ metadata+ is for photographers, students, and community members investigating lo
 ![Surface tag picker after a photo](assets/photos/screen_tags.jpg "Surface tags")
 :::
 
-# Building it
+# Building it | Problem-Based Project
 
 I started with a paper sketch in Week 10, then measured the board with digital calipers: hole spacing, component heights, and screen dimensions. Those numbers went straight into the OpenSCAD model, paired with proper knowledge of port layout and connectivity. Before printing a whole case, I printed small test pieces: a ring to check the board's outline and three camera feet at 18.0, 18.2 and 18.4 mm to find the one that fit the a6400's hot shoe. The 18.2 mm foot fit, and every version after used it.
 
@@ -123,7 +123,7 @@ The hardest came when I added Bluetooth. The weather lookup worked alone and the
 
 ![Wiring and board](assets/photos/board_wiring.jpg "The board and sensor wiring, no soldering.")
 
-# Field test
+# Field test | Problem-Based Project
 
 I tested on Monday, December 7, between 9:28 and 9:33 p.m., on a cold night on the University of Michigan’s North Campus. The airport station reported 26.6 °F the whole time. I let the sensor settle for several minutes after stepping outside, until the graph flattened around 36.5 °F, then took photos on three surfaces: pavement next to a building, open grass, and a shaded walkway.
 
@@ -264,13 +264,13 @@ The device follows one rule: shutter, save a mark, offer a surface tag, store it
 
 :::
 
-# Limitations
+# Limitations | Problem-Based Project
 
 metadata+ supports observation and inquiry. It can't say whether a place is safe or prove that injustice has occurred.
 
 There's a lot this prototype can't do yet. It measures one spot at a time, so a reading describes where I'm standing, not the whole block. The DHT22 is a low-cost sensor that isn't calibrated, and it's only accurate to about ±0.9 °F, which is close to the differences I saw between surfaces. In direct sun the case itself can warm up and read high, even with the shaded pod and slanted vents, and the board and power bank give off a little heat of their own. It also only encompasses one sensor, whereas my original blueprint had multiple sensors and inputs displayed beyond temperature and humidity. Every comparison is against one official station, so the gap is always measured from the airport. And my field test was one cold night, about five minutes long with no sun, so it doesn’t yet show how surfaces behave on a hot summer afternoon, which is when heat matters most.
 
-# Reflection
+# Critical reflection
 
 At the start of the semester, wiring my first circuits in Lab 3 felt complicated: one wire in the wrong place and nothing worked. By the end, I had designed, coded and printed a device that talks to my camera and pulls live data from the National Weather Service. The biggest change wasn't any single skill, but rather my mentality: learning to expect things to break and to work through them one piece at a time instead of getting stuck or hung up on certain steps.
 
@@ -286,7 +286,7 @@ This taught me two things I'll bring to any job: when a fix doesn't work, find t
 
 ## A triumph
 
-My triumph was seeing the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Seeing them run as one device, triggered by the camera's own shutter button, was the moment metadata+ stopped being a set of experiments and became a tool someone could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud of an RGB nightlight on a breadboard. Weeks later, I had built something that combines photography, which I care about, with a real question about whose conditions get counted.
+My triumph was the first time the whole system worked together. I pressed the shutter on my a6400, and a second later the device showed a new mark with the temperature, humidity and the airport's reading, then asked me which surface I was standing on. Until then, every part had only worked on its own: the screen, the sensor, the weather lookup, the camera link. Seeing them run as one device, triggered by the camera's own shutter button, was the moment metadata+ stopped being a set of experiments and became a tool someone could actually use. It felt like a triumph because of how far it was from where I started. In Lab 3, I was proud of an RGB nightlight on a breadboard. Weeks later, I had built something that combines photography, which I care about, with a real question about whose conditions get counted.
 
 :::
 

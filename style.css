@@ -150,3 +150,5 @@ footer p { font: 400 0.8rem var(--sans); color: var(--ink-3); margin: 0; }
   .bar nav { display: none; }
   .media:has(> figure + figure), .figs.strip { grid-template-columns: minmax(0, 1fr); }
 }
+/* small label above a section title, naming the assignment section it answers */
+.kicker { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }

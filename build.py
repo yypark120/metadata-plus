@@ -5,6 +5,7 @@
 
 What you can write in content.md
   # Section title            a new section (gets a nav link)
+  # Title | Label            same, with a small label above the title
   ## Subheading / ### Small heading
   plain paragraphs           blank line between them
   **bold**, *italic*, `code`, [link text](https://...)
@@ -140,12 +141,16 @@ def convert(md):
         if m and not in_figs:
             end_block()
             lvl, title = len(m.group(1)), m.group(2).strip()
+            kicker = ""
+            if lvl == 1 and " | " in title:
+                title, kicker = (x.strip() for x in title.split(" | ", 1))
             if lvl == 1:
                 if open_section: out.append("</div></section>")
                 cur = title
                 counts.setdefault(cur, 0)
                 sections.append((slug(title), title))
-                out.append(f'<section id="{slug(title)}"><div class="wrap"><h2>{inline(title)}</h2>')
+                kick = f'<p class="kicker">{html.escape(kicker)}</p>' if kicker else ""
+                out.append(f'<section id="{slug(title)}"><div class="wrap">{kick}<h2>{inline(title)}</h2>')
                 open_section = True
             else:
                 head = f"<h{lvl+1}>{inline(title)}</h{lvl+1}>"
