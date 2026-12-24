@@ -19,6 +19,7 @@
 // Apply the saved light/dark choice before the page paints (no flash). Falls back to the system setting.
 try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<noscript><style>video[data-poster] { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,6 +88,27 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+})();
+</script>
+<script>
+// Load video posters as they get near the screen, and the rest a few seconds after the page
+// has loaded (not on data saver). Printing also asks for every photo.
+(() => {
+  const videos = [...document.querySelectorAll('video[data-poster]')];
+  const load = v => { v.poster = v.dataset.poster; };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+    }), { rootMargin: '800px' });
+    videos.forEach(v => io.observe(v));
+  } else videos.forEach(load);
+  addEventListener('load', () => {
+    if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => videos.forEach(load), 5000);
+  });
+  addEventListener('beforeprint', () => {
+    videos.forEach(load);
+    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  });
 })();
 </script>
 <script>
