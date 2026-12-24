@@ -93,7 +93,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 // Light/dark toggle. Light by default; a dark choice is saved per browser.
 (() => {
   const btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
   const root = document.documentElement;
   const isDark = () => root.dataset.theme === 'dark';
   const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9d83733e">
+<link rel="stylesheet" href="style.css?v=57a2d9ec">
 <script>
 // Apply the saved light/dark choice before the page paints (no flash). Falls back to the system setting.
 try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -244,7 +244,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 // Light/dark toggle. Light by default; a dark choice is saved per browser.
 (() => {
   const btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
   const root = document.documentElement;
   const isDark = () => root.dataset.theme === 'dark';
   const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
