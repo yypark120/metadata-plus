@@ -91,24 +91,18 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 })();
 </script>
 <script>
-// Load video posters as they get near the screen, and the rest a few seconds after the page
-// has loaded (not on data saver). Printing also asks for every photo.
+// Video posters wait for the hero image so they don't slow it down, then all load, so they are
+// there for printing. Wide screens also fetch the first few photos.
 (() => {
-  const videos = [...document.querySelectorAll('video[data-poster]')];
-  const load = v => { v.poster = v.dataset.poster; };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
-    }), { rootMargin: '800px' });
-    videos.forEach(v => io.observe(v));
-  } else videos.forEach(load);
-  addEventListener('load', () => {
-    if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => videos.forEach(load), 5000);
-  });
-  addEventListener('beforeprint', () => {
-    videos.forEach(load);
-    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
-  });
+  const show = () => {
+    document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; });
+    if (matchMedia('(min-width: 861px)').matches)
+      [...document.querySelectorAll('main section:not(.hero) img')].slice(0, 4).forEach(i => { i.loading = 'eager'; });
+  };
+  const hero = document.querySelector('.hero-img img');
+  if (!hero || hero.complete) return show();
+  hero.addEventListener('load', show);
+  hero.addEventListener('error', show);
 })();
 </script>
 <script>
