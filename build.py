@@ -13,7 +13,6 @@ What you can write in content.md
   ![alt text](assets/photos/name.jpg "caption")   a figure. If the file isn't there yet,
                                                   the page shows a dashed "photo to add" box.
   ::: grid                   start a grid of figures (2 or 3 across); end with :::
-  ::: wide                   a full-width figure block; end with :::
   > WRITE: note to self      a dashed writing slot. Delete it once you've written that part.
   <!-- comment -->           hidden note, not shown on the page
 
@@ -96,7 +95,6 @@ def figure(alt, src, cap, hero=False):
     alt_e = html.escape(alt)
     cap_html = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
     if src.endswith(".mp4") and os.path.exists(os.path.join(ROOT, src)):
-        # poster = assets/photos/<same name>.jpg if it exists
         stem = os.path.splitext(os.path.basename(src))[0]
         poster = f"assets/photos/{stem}.jpg"
         p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
@@ -179,7 +177,6 @@ def convert(md):
             out.append(head)
         txt, med, head = [], [], None
 
-    open_section = False
     in_cols = False
     for raw in lines:
         line = raw.rstrip()
@@ -193,13 +190,12 @@ def convert(md):
             if lvl == 1 and " | " in title:
                 title, kicker = (x.strip() for x in title.split(" | ", 1))
             if lvl == 1:
-                if open_section: out.append("</div></section>")
+                if cur is not None: out.append("</div></section>")
                 cur = title
                 counts.setdefault(cur, 0)
                 sections.append((slug(title), title))
                 kick = f'<p class="kicker">{html.escape(kicker)}</p>' if kicker else ""
                 out.append(f'<section id="{slug(title)}"><div class="wrap">{kick}<h2>{inline(title)}</h2>')
-                open_section = True
             else:
                 head = f"<h{lvl+1}>{inline(title)}</h{lvl+1}>"
             continue
@@ -234,7 +230,7 @@ def convert(md):
             lst[1][-1] += " " + line.strip(); continue
         para.append(line.strip())
     end_block()
-    if open_section: out.append("</div></section>")
+    if cur is not None: out.append("</div></section>")
     return "\n".join(out), sections, counts
 
 
@@ -250,9 +246,7 @@ def main():
         md = md[fm.end():]
     body, sections, counts = convert(md)
     nav = "".join(f'<a href="#{s}">{html.escape(t)}</a>' for s, t in sections)
-    tagline = meta.get("tagline", "")
-    tag_html = (f'<p class="lede">{inline(tagline)}</p>' if tagline and not tagline.startswith("WRITE")
-                else f'<aside class="write"><span>To write</span>{inline(tagline[6:].strip() if tagline.startswith("WRITE") else "One sentence: what metadata+ is and who it is for.")}</aside>')
+    tag_html = f'<p class="lede">{inline(meta["tagline"])}</p>'
     hero_img = meta.get("hero", "")
     page = open(TPL, encoding="utf-8").read()
     page = (page.replace("{{TITLE}}", html.escape(meta.get("title", "metadata+")))

@@ -8,7 +8,7 @@
 <meta name="author" content="{{AUTHOR}}">
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{DESCRIPTION}}">
-<meta property="og:image" content="assets/renders/01_hero_screen_side.png">
+<meta property="og:image" content="https://metadata-plus.vercel.app/assets/renders/01_hero_screen_side.png">
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,7 +109,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 // Light/dark toggle. Light by default; a dark choice is saved per browser.
 (() => {
   const btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
   const root = document.documentElement;
   const isDark = () => root.dataset.theme === 'dark';
   const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
