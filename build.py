@@ -19,7 +19,7 @@ What you can write in content.md
 The build prints a word count per section (writing slots and captions don't count).
 """
 import hashlib
-import html, os, re, sys, datetime
+import html, os, re, struct, sys, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "content.md")
@@ -54,7 +54,44 @@ def has_audio(path):
     return bool(r.stdout.strip())
 
 
-def figure(alt, src, cap):
+def image_size(path):
+    """(width, height) as displayed, read from a PNG, GIF or JPEG header; None if unknown."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                w, h = struct.unpack(">II", head[16:24])
+            elif head[:6] in (b"GIF87a", b"GIF89a"):
+                w, h = struct.unpack("<HH", head[6:10])
+            elif head[:2] == b"\xff\xd8":
+                f.seek(2)
+                turned = False
+                while True:
+                    ff, marker, n = struct.unpack(">BBH", f.read(4))
+                    if ff != 0xFF or n < 2:
+                        return None
+                    data = f.read(n - 2)
+                    if marker == 0xE1 and data[:6] == b"Exif\0\0":
+                        t = data[6:]
+                        e = "<" if t[:2] == b"II" else ">"
+                        ifd = struct.unpack_from(e + "I", t, 4)[0]
+                        for i in range(struct.unpack_from(e + "H", t, ifd)[0]):
+                            tag, _, _, value = struct.unpack_from(e + "HHIH", t, ifd + 2 + 12 * i)
+                            if tag == 0x112:
+                                turned = value in (5, 6, 7, 8)   # phone photo stored sideways
+                    elif 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                        h, w = struct.unpack(">HH", data[1:5])
+                        if turned:
+                            w, h = h, w
+                        break
+            else:
+                return None
+        return (w, h) if w and h else None
+    except (OSError, struct.error):
+        return None
+
+
+def figure(alt, src, cap, hero=False):
     alt_e = html.escape(alt)
     cap_html = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
     if src.endswith(".mp4") and os.path.exists(os.path.join(ROOT, src)):
@@ -62,10 +99,19 @@ def figure(alt, src, cap):
         poster = f"assets/photos/{stem}.jpg"
         p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
         mute = "" if has_audio(os.path.join(ROOT, src)) else " muted"   # clips with sound keep it
-        return (f'<figure class="clip"><video src="{html.escape(src)}"{p_attr} controls{mute} playsinline '
-                f'preload="none" aria-label="{alt_e}"></video>{cap_html}</figure>')
+        video = (f'<video src="{html.escape(src)}"{p_attr} controls{mute} playsinline '
+                 f'preload="none" aria-label="{alt_e}"></video>')
+        if p_attr:
+            # A script in template.html loads the poster when the clip gets near the screen.
+            # Without JavaScript the <noscript> copy shows instead.
+            video = video.replace(" poster=", " data-poster=") + f"<noscript>{video}</noscript>"
+        return f'<figure class="clip">{video}{cap_html}</figure>'
     if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
-        return f'<figure><img src="{html.escape(src)}" alt="{alt_e}" loading="lazy" decoding="async">{cap_html}</figure>'
+        # width/height reserve the space, so lazy images really wait until you scroll to them
+        size = None if src.startswith("http") else image_size(os.path.join(ROOT, src))
+        dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        load = 'fetchpriority="high"' if hero else 'loading="lazy" decoding="async"'
+        return f'<figure><img src="{html.escape(src)}" alt="{alt_e}"{dims} {load}>{cap_html}</figure>'
     missing.append(src)
     return (f'<figure class="todo-photo"><div class="ph"><span>Photo to add</span>'
             f'<code>{html.escape(src)}</code><span>{alt_e}</span></div>{cap_html}</figure>')
@@ -208,7 +254,7 @@ def main():
                 .replace("{{AUTHOR}}", html.escape(meta.get("author", "")))
                 .replace("{{CONTEXT}}", "<br>".join(inline(p.strip()) for p in meta.get("context", "").split(" | ")))
                 .replace("{{TAGLINE}}", tag_html)
-                .replace("{{HERO}}", figure(meta.get("hero_alt", ""), hero_img, "") if hero_img else "")
+                .replace("{{HERO}}", figure(meta.get("hero_alt", ""), hero_img, "", hero=True) if hero_img else "")
                 .replace("{{NAV}}", nav)
                 .replace("{{BODY}}", body)
                 .replace("{{YEAR}}", str(datetime.date.today().year))
