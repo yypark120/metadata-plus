@@ -8,13 +8,13 @@
 <meta name="author" content="John Park">
 <meta property="og:title" content="metadata+">
 <meta property="og:description" content="A camera-mounted field tool that records local heat and humidity with every photo, for environmental justice documentation.">
-<meta property="og:image" content="assets/renders/01_hero_screen_side.png">
+<meta property="og:image" content="https://metadata-plus.vercel.app/assets/renders/01_hero_screen_side.png">
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9d83733e">
+<link rel="stylesheet" href="style.css?v=b8db48e6">
 <script>
 // Apply the saved light/dark choice before the page paints (no flash). Falls back to the system setting.
 try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -242,31 +242,24 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 })();
 </script>
 <script>
-// Load video posters as they get near the screen, and the rest a few seconds after the page
-// has loaded (not on data saver). Printing also asks for every photo.
+// Video posters wait for the hero image so they don't slow it down, then all load, so they are
+// there for printing. Wide screens also fetch the first few photos.
 (() => {
-  const videos = [...document.querySelectorAll('video[data-poster]')];
-  const load = v => { v.poster = v.dataset.poster; };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
-    }), { rootMargin: '800px' });
-    videos.forEach(v => io.observe(v));
-  } else videos.forEach(load);
-  addEventListener('load', () => {
-    if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => videos.forEach(load), 5000);
-  });
-  addEventListener('beforeprint', () => {
-    videos.forEach(load);
-    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
-  });
+  const show = () => {
+    document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; });
+    if (matchMedia('(min-width: 861px)').matches)
+      [...document.querySelectorAll('main section:not(.hero) img')].slice(0, 4).forEach(i => { i.loading = 'eager'; });
+  };
+  const hero = document.querySelector('.hero-img img');
+  if (!hero || hero.complete) return show();
+  hero.addEventListener('load', show);
+  hero.addEventListener('error', show);
 })();
 </script>
 <script>
 // Light/dark toggle. Light by default; a dark choice is saved per browser.
 (() => {
   const btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
   const root = document.documentElement;
   const isDark = () => root.dataset.theme === 'dark';
   const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
