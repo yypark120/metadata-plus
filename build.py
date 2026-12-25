@@ -16,6 +16,11 @@ What you can write in content.md
   > WRITE: note to self      a dashed writing slot. Delete it once you've written that part.
   <!-- comment -->           hidden note, not shown on the page
 
+If a .webp with the same name sits next to a .jpg or .png, the page serves the .webp.
+After replacing a photo, remake its .webp (or delete it):
+
+    cwebp -q 80 -m 6 -sharp_yuv assets/photos/name.jpg -o assets/photos/name.webp
+
 The build prints a word count per section (writing slots and captions don't count).
 """
 import hashlib
@@ -55,14 +60,21 @@ def has_audio(path):
 
 
 def image_size(path):
-    """(width, height) as displayed, read from a PNG, GIF or JPEG header; None if unknown."""
+    """(width, height) as displayed, read from a PNG, GIF, JPEG or WebP header; None if unknown."""
     try:
         with open(path, "rb") as f:
-            head = f.read(24)
+            head = f.read(30)
             if head[:8] == b"\x89PNG\r\n\x1a\n":
                 w, h = struct.unpack(">II", head[16:24])
             elif head[:6] in (b"GIF87a", b"GIF89a"):
                 w, h = struct.unpack("<HH", head[6:10])
+            elif head[:4] == b"RIFF" and head[8:16] == b"WEBPVP8 ":    # lossy
+                w, h = (n & 0x3fff for n in struct.unpack("<HH", head[26:30]))
+            elif head[:4] == b"RIFF" and head[8:16] == b"WEBPVP8L":    # lossless
+                bits = struct.unpack("<I", head[21:25])[0]
+                w, h = (bits & 0x3fff) + 1, (bits >> 14 & 0x3fff) + 1
+            elif head[:4] == b"RIFF" and head[8:16] == b"WEBPVP8X":    # extended
+                w, h = (int.from_bytes(head[i:i + 3], "little") + 1 for i in (24, 27))
             elif head[:2] == b"\xff\xd8":
                 f.seek(2)
                 turned = False
@@ -91,13 +103,19 @@ def image_size(path):
         return None
 
 
+def web_copy(path):
+    """The .webp next to a .jpg or .png if there is one, else the path unchanged."""
+    webp = os.path.splitext(path)[0] + ".webp"
+    return webp if path.endswith((".jpg", ".png")) and os.path.exists(os.path.join(ROOT, webp)) else path
+
+
 def figure(alt, src, cap, hero=False):
     alt_e = html.escape(alt)
     cap_html = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
     if src.endswith(".mp4") and os.path.exists(os.path.join(ROOT, src)):
         stem = os.path.splitext(os.path.basename(src))[0]
         poster = f"assets/photos/{stem}.jpg"
-        p_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
+        p_attr = f' poster="{web_copy(poster)}"' if os.path.exists(os.path.join(ROOT, poster)) else ""
         mute = "" if has_audio(os.path.join(ROOT, src)) else " muted"   # clips with sound keep it
         video = (f'<video src="{html.escape(src)}"{p_attr} controls{mute} playsinline '
                  f'preload="none" aria-label="{alt_e}"></video>')
@@ -107,6 +125,8 @@ def figure(alt, src, cap, hero=False):
             video = video.replace(" poster=", " data-poster=") + f"<noscript>{video}</noscript>"
         return f'<figure class="clip">{video}{cap_html}</figure>'
     if src.startswith("http") or os.path.exists(os.path.join(ROOT, src)):
+        if not src.startswith("http"):
+            src = web_copy(src)
         # width/height reserve the space, so lazy images really wait until you scroll to them
         size = None if src.startswith("http") else image_size(os.path.join(ROOT, src))
         dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
